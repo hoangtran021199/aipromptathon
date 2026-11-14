@@ -38,14 +38,16 @@ Stop:    Ctrl + C
 import json
 import os
 import re
+import socket
 import sys
+import threading
 import urllib.error
 import urllib.request
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 # ----- Settings (change here if needed) ---------------------------------
-HOST = "127.0.0.1"                       # only this computer
+HOST = "127.0.0.1"                       # only this computer (IPv6 ::1 is added in main())
 PORT = int(os.environ.get("PORT", 8080))
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 MODEL = os.environ.get("NEVERSICK_MODEL", "medgemma:4b")
@@ -374,14 +376,40 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_json(404, {"error": "not found"})
 
 
+class LocalServer(ThreadingHTTPServer):
+    # Don't silently share the port with another program (Windows allows that by
+    # default, and then the browser may end up talking to the wrong server).
+    allow_reuse_address = False
+    daemon_threads = True
+
+
+class LocalServerV6(LocalServer):
+    address_family = socket.AF_INET6
+
+
 def main():
     handler = partial(Handler, directory=SITE_DIR)
-    server = ThreadingHTTPServer((HOST, PORT), handler)
+    # "localhost" can mean 127.0.0.1 (IPv4) or ::1 (IPv6); browsers often try ::1 first.
+    # So we listen on both. Both addresses only accept connections from this computer.
+    servers = []
+    for cls, host in ((LocalServer, HOST), (LocalServerV6, "::1")):
+        try:
+            servers.append(cls((host, PORT), handler))
+        except OSError as e:
+            if host == HOST or getattr(e, "winerror", None) == 10048 or e.errno in (48, 98):
+                print(f"ERROR: port {PORT} is already in use by another program ({host}).")
+                print("Close the other server (e.g. an old 'python -m http.server 8080' window) and try again,")
+                print("or use another port:  set PORT=8081  (PowerShell: $env:PORT=8081)  then start this again.")
+                sys.exit(1)
+            # IPv6 not available on this computer: IPv4 alone is fine
+    for s in servers[1:]:
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+
     print(f"NeverSick local demo:  http://localhost:{PORT}/demos.html#triage")
     print(f"Model: {MODEL} via {OLLAMA_URL}  (chat content is never logged)")
     print("Stop with Ctrl + C")
     try:
-        server.serve_forever()
+        servers[0].serve_forever()
     except KeyboardInterrupt:
         print("\nStopped.")
 
