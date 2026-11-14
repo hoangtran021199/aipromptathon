@@ -68,26 +68,24 @@ Then open <http://localhost:8080> in your browser. (Alternative with Node.js: `n
 
 ## Publish on GitHub Pages (free)
 
-1. **Create a repository** on [github.com](https://github.com/new), e.g. named `neversick`. Make it **public**.
-2. **Replace the placeholder URL.** All absolute links use `https://USERNAME.github.io/neversick/`.
-   Use your editor's "Find and replace in files" (VS Code: `Ctrl+Shift+H`) and replace
-   `USERNAME` with your GitHub user name in all files (`*.html`, `llms.txt`, `robots.txt`, `sitemap.xml`).
-   If your repository has a different name than `neversick`, replace `/neversick/` too.
-3. **Upload the files**, either:
-   - in the browser: on the repository page click **Add file → Upload files** and drag in all files and folders, or
-   - with git:
-     ```bash
-     git init
-     git add .
-     git commit -m "NeverSick website"
-     git branch -M main
-     git remote add origin https://github.com/USERNAME/neversick.git
-     git push -u origin main
-     ```
-4. **Turn on Pages:** in the repository go to **Settings → Pages**. Under *Build and deployment* choose
+The site is set up for **`https://hoangtran021199.github.io/neversick/`**. All absolute links
+(canonical URLs, Open Graph tags, JSON-LD, `llms.txt`, `robots.txt`, `sitemap.xml`) already use this address.
+
+1. **Create a repository** at [github.com/new](https://github.com/new) named **`neversick`**. Make it **public**,
+   and don't add a README, .gitignore or licence (the repository must start empty).
+2. **Push the code** from the project folder (the local git repository already exists):
+   ```bash
+   git remote add origin https://github.com/hoangtran021199/neversick.git
+   git push -u origin main
+   ```
+   Alternatively, upload in the browser: on the repository page click **Add file → Upload files** and drag in all files and folders.
+3. **Turn on Pages:** in the repository go to **Settings → Pages**. Under *Build and deployment* choose
    **Source: Deploy from a branch**, **Branch: `main`**, folder **`/ (root)`**, then **Save**.
-5. After about a minute, the site is live at `https://USERNAME.github.io/neversick/`.
+4. After about a minute, the site is live at **<https://hoangtran021199.github.io/neversick/>**.
    Share this link with the lecturer. It works outside the HTW network.
+
+**Moving the site to another address?** Use "Find and replace in files" (VS Code: `Ctrl+Shift+H`) to replace
+`https://hoangtran021199.github.io/neversick/` with the new address in all `*.html` files, `llms.txt`, `robots.txt` and `sitemap.xml`.
 
 **After publishing, you can check:**
 - `…/llms.txt`, `…/robots.txt` and `…/sitemap.xml` open in the browser
