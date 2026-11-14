@@ -37,11 +37,11 @@ Principles: humans make all medical decisions, AI is always labelled as AI (EU A
 
 ## Pages
 
-- [Home](https://hoangtran021199.github.io/neversick/): overview, quick actions, "About NeverSick" fact box, opening hours
-- [About us](https://hoangtran021199.github.io/neversick/about.html): team and referral network
-- [Services](https://hoangtran021199.github.io/neversick/services.html): all services
-- [AI in our practice](https://hoangtran021199.github.io/neversick/ai.html): the five AI areas, with benefits and limits
-- [Demos](https://hoangtran021199.github.io/neversick/demos.html): simulated booking assistant, support chat, symptom check and phone assistant (run in the browser, no data sent)
-- [FAQ](https://hoangtran021199.github.io/neversick/faq.html): common questions
-- [Contact](https://hoangtran021199.github.io/neversick/contact.html): address, phone, opening hours, emergency numbers
-- [Privacy note](https://hoangtran021199.github.io/neversick/privacy.html): no cookies, no tracking
+- [Home](https://hoangtran021199.github.io/aipromptathon/): overview, quick actions, "About NeverSick" fact box, opening hours
+- [About us](https://hoangtran021199.github.io/aipromptathon/about.html): team and referral network
+- [Services](https://hoangtran021199.github.io/aipromptathon/services.html): all services
+- [AI in our practice](https://hoangtran021199.github.io/aipromptathon/ai.html): the five AI areas, with benefits and limits
+- [Demos](https://hoangtran021199.github.io/aipromptathon/demos.html): simulated booking assistant, support chat, symptom check and phone assistant (run in the browser, no data sent)
+- [FAQ](https://hoangtran021199.github.io/aipromptathon/faq.html): common questions
+- [Contact](https://hoangtran021199.github.io/aipromptathon/contact.html): address, phone, opening hours, emergency numbers
+- [Privacy note](https://hoangtran021199.github.io/aipromptathon/privacy.html): no cookies, no tracking

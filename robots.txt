@@ -26,4 +26,4 @@ Allow: /
 User-agent: Claude-SearchBot
 Allow: /
 
-Sitemap: https://hoangtran021199.github.io/neversick/sitemap.xml
+Sitemap: https://hoangtran021199.github.io/aipromptathon/sitemap.xml

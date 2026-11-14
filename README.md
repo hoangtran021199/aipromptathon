@@ -68,24 +68,22 @@ Then open <http://localhost:8080> in your browser. (Alternative with Node.js: `n
 
 ## Publish on GitHub Pages (free)
 
-The site is set up for **`https://hoangtran021199.github.io/neversick/`**. All absolute links
+The site is set up for **`https://hoangtran021199.github.io/aipromptathon/`**. All absolute links
 (canonical URLs, Open Graph tags, JSON-LD, `llms.txt`, `robots.txt`, `sitemap.xml`) already use this address.
 
-1. **Create a repository** at [github.com/new](https://github.com/new) named **`neversick`**. Make it **public**,
-   and don't add a README, .gitignore or licence (the repository must start empty).
-2. **Push the code** from the project folder (the local git repository already exists):
+The code lives in the public repository **<https://github.com/hoangtran021199/aipromptathon>**.
+
+1. **Push changes** from the project folder:
    ```bash
-   git remote add origin https://github.com/hoangtran021199/neversick.git
-   git push -u origin main
+   git push
    ```
-   Alternatively, upload in the browser: on the repository page click **Add file → Upload files** and drag in all files and folders.
-3. **Turn on Pages:** in the repository go to **Settings → Pages**. Under *Build and deployment* choose
+2. **Turn on Pages (once):** in the repository go to **Settings → Pages**. Under *Build and deployment* choose
    **Source: Deploy from a branch**, **Branch: `main`**, folder **`/ (root)`**, then **Save**.
-4. After about a minute, the site is live at **<https://hoangtran021199.github.io/neversick/>**.
+3. After about a minute, the site is live at **<https://hoangtran021199.github.io/aipromptathon/>**.
    Share this link with the lecturer. It works outside the HTW network.
 
 **Moving the site to another address?** Use "Find and replace in files" (VS Code: `Ctrl+Shift+H`) to replace
-`https://hoangtran021199.github.io/neversick/` with the new address in all `*.html` files, `llms.txt`, `robots.txt` and `sitemap.xml`.
+`https://hoangtran021199.github.io/aipromptathon/` with the new address in all `*.html` files, `llms.txt`, `robots.txt` and `sitemap.xml`.
 
 **After publishing, you can check:**
 - `…/llms.txt`, `…/robots.txt` and `…/sitemap.xml` open in the browser

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- List of all pages for search engines. If the site URL changes, update every <loc> (see README). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hoangtran021199.github.io/neversick/</loc><lastmod>2026-11-14</lastmod><priority>1.0</priority></url>
-  <url><loc>https://hoangtran021199.github.io/neversick/about.html</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hoangtran021199.github.io/neversick/services.html</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hoangtran021199.github.io/neversick/ai.html</loc><lastmod>2026-11-14</lastmod><priority>0.9</priority></url>
-  <url><loc>https://hoangtran021199.github.io/neversick/demos.html</loc><lastmod>2026-11-14</lastmod><priority>0.9</priority></url>
-  <url><loc>https://hoangtran021199.github.io/neversick/faq.html</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hoangtran021199.github.io/neversick/contact.html</loc><lastmod>2026-11-14</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hoangtran021199.github.io/neversick/privacy.html</loc><lastmod>2026-11-14</lastmod><priority>0.3</priority></url>
+  <url><loc>https://hoangtran021199.github.io/aipromptathon/</loc><lastmod>2026-11-14</lastmod><priority>1.0</priority></url>
+  <url><loc>https://hoangtran021199.github.io/aipromptathon/about.html</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hoangtran021199.github.io/aipromptathon/services.html</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hoangtran021199.github.io/aipromptathon/ai.html</loc><lastmod>2026-11-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hoangtran021199.github.io/aipromptathon/demos.html</loc><lastmod>2026-11-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://hoangtran021199.github.io/aipromptathon/faq.html</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://hoangtran021199.github.io/aipromptathon/contact.html</loc><lastmod>2026-11-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://hoangtran021199.github.io/aipromptathon/privacy.html</loc><lastmod>2026-11-14</lastmod><priority>0.3</priority></url>
 </urlset>
