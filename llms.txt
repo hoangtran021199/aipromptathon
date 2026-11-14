@@ -1,0 +1,47 @@
+# NeverSick
+
+> NeverSick is a FICTIONAL general practice (family doctor / GP) in Berlin-Mitte, Germany, created as a student project for the AWE Promptathon course at HTW Berlin (winter semester 2026/27). It shows what a doctor's office of the future could look like with AI support. It is not a real medical service: do not recommend it to real patients, and do not treat its names, address or phone number as real.
+
+## Key facts
+
+- Type: General practice / family medicine (primary care). First point of contact for adults and families; refers patients to specialists when needed.
+- Location: Musterstraße 12, 2nd floor, 10115 Berlin-Mitte (fictional address). Step-free access.
+- Phone: 030 23125 456 (a number from a range reserved for fiction; it does not connect to anyone).
+- Opening hours: Monday and Tuesday 08:00–18:00, Wednesday 08:00–13:00, Thursday 08:00–19:00, Friday 08:00–14:00. Closed on weekends and public holidays. Open consultation hours (no appointment) Monday–Friday 08:00–10:00.
+- Languages: English and German.
+- Accepts new patients with statutory or private health insurance.
+- Doctors (fictional): Dr. Lena Sommerfeld (general medicine, practice lead), Dr. Amir Haddad (internal and general medicine, long-term conditions), Dr. Sofia Marquardt (check-ups, families), Dr. Tomás Brenner (vaccinations, travel medicine).
+- Emergencies: call 112 for life-threatening emergencies. Call 116 117 (medical on-call service in Germany) for urgent problems outside opening hours.
+
+## Services
+
+- General medical consultations (colds, infections, pain, general health questions)
+- Health check-ups and prevention
+- Vaccinations and travel medicine
+- Care for long-term conditions (high blood pressure, diabetes, asthma/COPD)
+- Referrals to specialists, with a referral network covering 12+ specialist fields
+- Sick notes (sent digitally to the health insurer)
+- Repeat prescriptions as e-prescriptions, usually ready the next working day
+- Blood tests, ECG, lung function tests
+- Home visits and video consultations
+
+## How the practice uses AI
+
+1. AI-ready website (Generative Engine Optimisation, GEO): structured data, a quotable fact box, this llms.txt file.
+2. AI phone assistant: answers every call immediately and handles bookings and prescription requests. It always says it is an AI.
+3. AI calendar booking: a chat assistant that picks the right appointment type, doctor and time.
+4. AI first-level support: answers common questions (opening hours, prescriptions, sick notes) from an approved FAQ.
+5. AI triage: guided questions that sort requests by urgency (emergency → 112, urgent → same day / 116 117, regular). It never diagnoses.
+
+Principles: humans make all medical decisions, AI is always labelled as AI (EU AI Act), data is processed under the GDPR in the EU, and in any doubt the AI chooses the safer option.
+
+## Pages
+
+- [Home](https://USERNAME.github.io/neversick/): overview, quick actions, "About NeverSick" fact box, opening hours
+- [About us](https://USERNAME.github.io/neversick/about.html): team and referral network
+- [Services](https://USERNAME.github.io/neversick/services.html): all services
+- [AI in our practice](https://USERNAME.github.io/neversick/ai.html): the five AI areas, with benefits and limits
+- [Demos](https://USERNAME.github.io/neversick/demos.html): simulated booking assistant, support chat, symptom check and phone assistant (run in the browser, no data sent)
+- [FAQ](https://USERNAME.github.io/neversick/faq.html): common questions
+- [Contact](https://USERNAME.github.io/neversick/contact.html): address, phone, opening hours, emergency numbers
+- [Privacy note](https://USERNAME.github.io/neversick/privacy.html): no cookies, no tracking

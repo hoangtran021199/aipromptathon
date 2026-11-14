@@ -1,0 +1,29 @@
+# NeverSick – fictional student project (HTW Berlin)
+# All crawlers, including AI assistants, are welcome (that's the point of GEO).
+
+User-agent: *
+Allow: /
+
+# AI crawlers, listed explicitly for clarity
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+Sitemap: https://USERNAME.github.io/neversick/sitemap.xml

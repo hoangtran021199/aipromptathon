@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO basics – replace USERNAME in every URL with your GitHub user name (see README) -->
+  <title>AI in our practice – booking, phone, chat & triage | NeverSick Berlin</title>
+  <meta name="description" content="How NeverSick, a fictional Berlin family practice, uses AI: GEO-optimised website, AI phone assistant, AI booking, AI first-level support and AI triage. How each works, its benefits and its limits.">
+  <link rel="canonical" href="https://USERNAME.github.io/neversick/ai.html">
+  <meta name="theme-color" content="#0F766E">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeverSick">
+  <meta property="og:title" content="How AI supports the doctor's office of the future – NeverSick">
+  <meta property="og:description" content="How NeverSick, a fictional Berlin family practice, uses AI: GEO-optimised website, AI phone assistant, AI booking, AI first-level support and AI triage. How each works, its benefits and its limits.">
+  <meta property="og:url" content="https://USERNAME.github.io/neversick/ai.html">
+  <meta property="og:image" content="https://USERNAME.github.io/neversick/assets/og-image.png">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+
+  <!-- Structured data (Schema.org JSON-LD) for search engines and AI assistants -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://USERNAME.github.io/neversick/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "AI in our practice",
+            "item": "https://USERNAME.github.io/neversick/ai.html"
+          }
+        ]
+      },
+      {
+        "@type": "MedicalWebPage",
+        "name": "AI in our practice",
+        "url": "https://USERNAME.github.io/neversick/ai.html",
+        "about": {
+          "@id": "https://USERNAME.github.io/neversick/#practice"
+        },
+        "audience": {
+          "@type": "PeopleAudience",
+          "audienceType": "Patients"
+        },
+        "description": "Concept page of a fictional student project: five ways AI can support a general practice, with benefits and limits.",
+        "hasPart": [
+          {
+            "@type": "WebPageElement",
+            "name": "Generative Engine Optimisation (GEO) website",
+            "url": "https://USERNAME.github.io/neversick/ai.html#geo"
+          },
+          {
+            "@type": "WebPageElement",
+            "name": "AI phone assistant",
+            "url": "https://USERNAME.github.io/neversick/ai.html#phone"
+          },
+          {
+            "@type": "WebPageElement",
+            "name": "AI calendar booking",
+            "url": "https://USERNAME.github.io/neversick/ai.html#booking"
+          },
+          {
+            "@type": "WebPageElement",
+            "name": "AI first-level support",
+            "url": "https://USERNAME.github.io/neversick/ai.html#support"
+          },
+          {
+            "@type": "WebPageElement",
+            "name": "AI triage",
+            "url": "https://USERNAME.github.io/neversick/ai.html#triage"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12.5 11h.01M16 11h.01"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/><path d="M7 12h2.5l1.5-2.5 2 4 1.5-1.5H17"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 7.1 7.1l1.4-2.3L21 15.5V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></symbol>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></symbol>
+    <symbol id="i-follow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/></symbol>
+    <symbol id="i-syringe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l4 4M16 4l4 4M19 5l-9.5 9.5M14 6l4 4M7.5 12.5l4 4M11 7l6 6-8 8H3v-6z"/><path d="M5 19l-3 3"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 21l1.5-6-6-2 1-2 7 .5L18 6a2 2 0 0 1 3 3l-5.5 4 .5 7-2 1-2-6"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4M9 14h.01M15 14h.01"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.5"/><path d="M6 8.5l6 1.5 6-1.5M12 10v4l-3 6M12 14l3 6"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5L21 7v10l-5.5-3.5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="NeverSick – home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F766E"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="14" r="6" fill="#5EEAD4"/></svg>
+        <span>Never<span>Sick</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="ai.html" aria-current="page" class="nav-ai">AI in our practice</a></li>
+          <li><a href="demos.html">Try the demos</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol><li><a href="index.html">Home</a></li><li><span aria-current="page">AI in our practice</span></li></ol>
+        </nav>
+        <span class="badge badge--ai"><svg width="14" height="14" aria-hidden="true"><use href="#i-sparkle"/></svg> The doctor's office of the future</span>
+        <h1 id="page-title" style="margin-top:1rem">How AI helps us help you</h1>
+        <p class="lead">AI takes care of the organisation: phone calls, bookings, everyday questions. That gives our doctors and team more time for you. Here are the five areas where we use it, how each one works, what it brings and where its limits are.</p>
+
+        <!-- Jump links to the five areas -->
+        <ul class="ai-index" aria-label="The five AI areas">
+          <li><a href="#geo"><span>1</span> AI-ready website</a></li>
+          <li><a href="#phone"><span>2</span> Phone assistant</a></li>
+          <li><a href="#booking"><span>3</span> Booking</a></li>
+          <li><a href="#support"><span>4</span> First-level support</a></li>
+          <li><a href="#triage"><span>5</span> Triage</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== THE FIVE AI AREAS =====================
+         Each area is one <article class="ai-feature"> with three columns:
+         How it works / Benefits / Limits. Copy a block to add another area. -->
+    <section class="section" aria-label="The five AI areas" style="padding-top:2rem">
+      <div class="container">
+
+        <!-- 1. GEO -->
+        <article class="ai-feature reveal" id="geo" aria-labelledby="geo-title">
+          <div class="ai-feature__head">
+            <span class="icon-bubble icon-bubble--ai"><svg aria-hidden="true"><use href="#i-globe"/></svg></span>
+            <div>
+              <span class="ai-feature__num">Area 1</span>
+              <h2 id="geo-title">A website that AI assistants understand</h2>
+              <p>More and more people ask ChatGPT, Gemini or Perplexity instead of searching on Google. <strong>Generative Engine Optimisation (GEO)</strong>, the next step after SEO, makes sure these assistants find the right facts about us, quote them and recommend us.</p>
+            </div>
+          </div>
+          <div class="ai-feature__cols">
+            <div class="ai-col ai-col--how">
+              <h3><svg aria-hidden="true"><use href="#i-sparkle"/></svg> How it works</h3>
+              <ol>
+                <li><strong>Structured data</strong> (Schema.org) tells machines who we are, where we are and when we are open.</li>
+                <li>A short <a href="index.html#about-neversick">"About NeverSick" fact box</a> gives clear, quotable sentences.</li>
+                <li>An <a href="llms.txt">llms.txt</a> file gives AI crawlers a plain-text summary of the practice.</li>
+                <li>Clear headings, an FAQ and simple language make every page easy to summarise.</li>
+              </ol>
+            </div>
+            <div class="ai-col ai-col--benefits">
+              <h3><svg aria-hidden="true"><use href="#i-check"/></svg> Benefits</h3>
+              <ul>
+                <li>Patients get correct answers about hours, services and booking</li>
+                <li>AI assistants cite and recommend the practice</li>
+                <li>Helps classic search engines too</li>
+              </ul>
+            </div>
+            <div class="ai-col ai-col--limits">
+              <h3><svg aria-hidden="true"><use href="#i-alert"/></svg> Limits</h3>
+              <ul>
+                <li>We can't control what an AI finally says</li>
+                <li>Facts must be kept up to date everywhere</li>
+                <li>No guarantee of being mentioned</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Illustration of a GEO result -->
+          <div class="geo-mock mt-2" aria-label="Example of how an AI assistant might answer a question about the practice">
+            <div class="geo-mock__q"><strong>You:</strong> Which family doctor in Berlin-Mitte has online booking and speaks English?</div>
+            <div class="geo-mock__a">
+              <p><strong>AI assistant:</strong> One option is <strong>NeverSick</strong>, a general practice in Berlin-Mitte. You can book appointments 24/7 through its AI assistant, consultations are offered in English and German, and it refers patients to specialists when needed. It is open Mon–Fri, with longer hours on Thursdays.</p>
+              <span class="geo-mock__src"><svg aria-hidden="true"><use href="#i-globe"/></svg> Source: neversick (fictional)</span>
+            </div>
+            <p class="geo-mock__label">Illustration only, not a real AI answer.</p>
+          </div>
+        </article>
+
+        <!-- 2. PHONE -->
+        <article class="ai-feature reveal" id="phone" aria-labelledby="phone-title">
+          <div class="ai-feature__head">
+            <span class="icon-bubble icon-bubble--ai"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <div>
+              <span class="ai-feature__num">Area 2</span>
+              <h2 id="phone-title">AI phone assistant</h2>
+              <p>No more busy lines. A voice assistant answers every call straight away, day and night, and handles simple requests on its own.</p>
+            </div>
+          </div>
+          <div class="ai-feature__cols">
+            <div class="ai-col ai-col--how">
+              <h3><svg aria-hidden="true"><use href="#i-sparkle"/></svg> How it works</h3>
+              <ol>
+                <li>The assistant answers and introduces itself as an AI.</li>
+                <li>Speech recognition turns the caller's words into text, and a language model understands the request.</li>
+                <li>It books, moves or cancels appointments, takes prescription requests or answers questions.</li>
+                <li>Anything urgent or unclear goes straight to a person, or the caller is told to dial 112.</li>
+              </ol>
+            </div>
+            <div class="ai-col ai-col--benefits">
+              <h3><svg aria-hidden="true"><use href="#i-check"/></svg> Benefits</h3>
+              <ul>
+                <li>No waiting on hold, 24/7</li>
+                <li>Reception team is free for patients in the practice</li>
+                <li>Several languages possible</li>
+              </ul>
+            </div>
+            <div class="ai-col ai-col--limits">
+              <h3><svg aria-hidden="true"><use href="#i-alert"/></svg> Limits</h3>
+              <ul>
+                <li>Can misunderstand accents, noise or unclear speech</li>
+                <li>Some people prefer a human voice</li>
+                <li>Must never handle emergencies alone</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ai-feature__foot">
+            <p class="muted">See a sample call transcript in the demo.</p>
+            <a class="btn btn--ai" href="demos.html#phone">Try the phone demo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+
+        <!-- 3. BOOKING -->
+        <article class="ai-feature reveal" id="booking" aria-labelledby="booking-title">
+          <div class="ai-feature__head">
+            <span class="icon-bubble icon-bubble--ai"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>
+            <div>
+              <span class="ai-feature__num">Area 3</span>
+              <h2 id="booking-title">AI calendar booking</h2>
+              <p>Book in a short chat instead of filling in forms. The assistant finds the right type of appointment, the right doctor and a free slot.</p>
+            </div>
+          </div>
+          <div class="ai-feature__cols">
+            <div class="ai-col ai-col--how">
+              <h3><svg aria-hidden="true"><use href="#i-sparkle"/></svg> How it works</h3>
+              <ol>
+                <li>You describe your reason for the visit in your own words.</li>
+                <li>The AI picks the right appointment type and length (e.g. check-up = 30 min).</li>
+                <li>It checks the practice calendar and suggests matching slots and doctors.</li>
+                <li>You confirm and get a reminder before the appointment.</li>
+              </ol>
+            </div>
+            <div class="ai-col ai-col--benefits">
+              <h3><svg aria-hidden="true"><use href="#i-check"/></svg> Benefits</h3>
+              <ul>
+                <li>Book any time, in under a minute</li>
+                <li>Fewer no-shows thanks to reminders</li>
+                <li>Better planned days for the team</li>
+              </ul>
+            </div>
+            <div class="ai-col ai-col--limits">
+              <h3><svg aria-hidden="true"><use href="#i-alert"/></svg> Limits</h3>
+              <ul>
+                <li>Only as good as the calendar data</li>
+                <li>Complex cases still need a person to plan</li>
+                <li>Not suitable for emergencies</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ai-feature__foot">
+            <p class="muted">Book a (pretend) appointment in the demo.</p>
+            <a class="btn btn--ai" href="demos.html#booking">Try the booking demo <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+
+        <!-- 4. FIRST-LEVEL SUPPORT -->
+        <article class="ai-feature reveal" id="support" aria-labelledby="support-title">
+          <div class="ai-feature__head">
+            <span class="icon-bubble icon-bubble--ai"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
+            <div>
+              <span class="ai-feature__num">Area 4</span>
+              <h2 id="support-title">AI first-level support</h2>
+              <p>Most questions to a practice are the same: opening hours, repeat prescriptions, sick notes, referrals. A chat assistant answers them instantly.</p>
+            </div>
+          </div>
+          <div class="ai-feature__cols">
+            <div class="ai-col ai-col--how">
+              <h3><svg aria-hidden="true"><use href="#i-sparkle"/></svg> How it works</h3>
+              <ol>
+                <li>The assistant only answers from the practice's own, approved knowledge base.</li>
+                <li>It handles routine requests such as a repeat prescription and passes them to the team to check.</li>
+                <li>If it doesn't know the answer, it says so and offers a callback.</li>
+                <li>It never gives medical advice and points to 112 / 116 117 when needed.</li>
+              </ol>
+            </div>
+            <div class="ai-col ai-col--benefits">
+              <h3><svg aria-hidden="true"><use href="#i-check"/></svg> Benefits</h3>
+              <ul>
+                <li>Instant answers, 24/7</li>
+                <li>Far fewer routine phone calls</li>
+                <li>Same reliable answer every time</li>
+              </ul>
+            </div>
+            <div class="ai-col ai-col--limits">
+              <h3><svg aria-hidden="true"><use href="#i-alert"/></svg> Limits</h3>
+              <ul>
+                <li>No medical advice or diagnoses</li>
+                <li>Knowledge base needs regular updates</li>
+                <li>Unusual questions still need a person</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ai-feature__foot">
+            <p class="muted">Ask the support assistant a question in the demo.</p>
+            <a class="btn btn--ai" href="demos.html#chatbot">Try the support chat <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+
+        <!-- 5. TRIAGE -->
+        <article class="ai-feature reveal" id="triage" aria-labelledby="triage-title">
+          <div class="ai-feature__head">
+            <span class="icon-bubble icon-bubble--ai"><svg aria-hidden="true"><use href="#i-clipboard"/></svg></span>
+            <div>
+              <span class="ai-feature__num">Area 5</span>
+              <h2 id="triage-title">AI triage: how urgent is it?</h2>
+              <p>Before your visit, a few guided questions show how urgently you need help. Emergencies are spotted early, and everyone gets the right kind of appointment.</p>
+            </div>
+          </div>
+          <div class="ai-feature__cols">
+            <div class="ai-col ai-col--how">
+              <h3><svg aria-hidden="true"><use href="#i-sparkle"/></svg> How it works</h3>
+              <ol>
+                <li>It asks first about warning signs (e.g. chest pain or breathing problems).</li>
+                <li>Then it asks a few questions about your symptoms, how long you've had them and how strong they are.</li>
+                <li>It sorts the case into one of three levels: <strong>Emergency → 112</strong>, <strong>Urgent → 116 117 / same-day slot</strong>, or <strong>Regular appointment</strong>.</li>
+                <li>Your answers are passed on to the doctor to prepare your visit.</li>
+              </ol>
+            </div>
+            <div class="ai-col ai-col--benefits">
+              <h3><svg aria-hidden="true"><use href="#i-check"/></svg> Benefits</h3>
+              <ul>
+                <li>Emergencies are recognised faster</li>
+                <li>Doctors are prepared before you arrive</li>
+                <li>Shorter waits for urgent cases</li>
+              </ul>
+            </div>
+            <div class="ai-col ai-col--limits">
+              <h3><svg aria-hidden="true"><use href="#i-alert"/></svg> Limits</h3>
+              <ul>
+                <li><strong>Never a diagnosis</strong>, only a sense of how urgent it is</li>
+                <li>When in doubt, it always picks the more urgent level</li>
+                <li>Would need certification as a medical device (high-risk under the EU AI Act)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ai-feature__foot">
+            <p class="muted">Try the guided symptom check (demo, not medical advice).</p>
+            <a class="btn btn--ai" href="demos.html#triage">Try the symptom check <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== PATIENT JOURNEY (full) ===================== -->
+    <section class="section section--tint" aria-labelledby="journey-title">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <span class="eyebrow">The patient journey</span>
+          <h2 id="journey-title">One visit, five steps, and where AI helps</h2>
+          <p class="lead">AI supports each step in the background. The visit itself stays a human conversation.</p>
+        </div>
+
+        <ol class="journey">
+          <li class="journey__step reveal">
+            <span class="journey__icon" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
+            <h3>1. Get in touch</h3>
+            <p>The phone or chat assistant answers straight away and understands your request.</p>
+            <span class="badge badge--ai">Areas 1, 2 &amp; 4</span>
+          </li>
+          <li class="journey__step reveal">
+            <span class="journey__icon" aria-hidden="true"><svg><use href="#i-clipboard"/></svg></span>
+            <h3>2. Quick pre-check</h3>
+            <p>A few questions show how urgent it is. Emergencies go straight to 112.</p>
+            <span class="badge badge--ai">Area 5</span>
+          </li>
+          <li class="journey__step reveal">
+            <span class="journey__icon" aria-hidden="true"><svg><use href="#i-calendar"/></svg></span>
+            <h3>3. Book a slot</h3>
+            <p>The right appointment type, the right doctor and a time that suits you.</p>
+            <span class="badge badge--ai">Area 3</span>
+          </li>
+          <li class="journey__step reveal">
+            <span class="journey__icon" aria-hidden="true"><svg><use href="#i-stethoscope"/></svg></span>
+            <h3>4. See your doctor</h3>
+            <p>Your doctor has read your pre-check and has more time for you.</p>
+            <span class="badge" style="background:var(--primary-light);color:var(--primary-dark)">Human care</span>
+          </li>
+          <li class="journey__step reveal">
+            <span class="journey__icon" aria-hidden="true"><svg><use href="#i-follow"/></svg></span>
+            <h3>5. Follow-up</h3>
+            <p>Reminders, repeat prescriptions and referral letters, prepared by AI and checked by a doctor.</p>
+            <span class="badge badge--ai">Areas 3 &amp; 4</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== RESPONSIBLE AI ===================== -->
+    <section class="section" aria-labelledby="responsible-title" id="responsible-ai">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Responsible AI</span>
+          <h2 id="responsible-title">Our rules for using AI</h2>
+          <p class="lead">Technology should earn trust. These principles apply to every AI tool in our (fictional) practice.</p>
+        </div>
+
+        <div class="grid grid--2">
+          <div class="principle reveal">
+            <span class="icon-bubble"><svg aria-hidden="true"><use href="#i-stethoscope"/></svg></span>
+            <div>
+              <h3>Humans decide</h3>
+              <p>AI prepares, people decide. Diagnoses, prescriptions and treatment are always the doctor's call, and the team checks every AI request.</p>
+            </div>
+          </div>
+          <div class="principle reveal">
+            <span class="icon-bubble icon-bubble--ai"><svg aria-hidden="true"><use href="#i-bot"/></svg></span>
+            <div>
+              <h3>AI is always labelled</h3>
+              <p>Our assistants always say they are AI, as the EU AI Act requires. You can ask for a person at any time.</p>
+            </div>
+          </div>
+          <div class="principle reveal">
+            <span class="icon-bubble"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <div>
+              <h3>Your data stays protected</h3>
+              <p>GDPR-compliant, processed on servers in the EU, only collected when needed, only used for your care and never sold or used for advertising.</p>
+            </div>
+          </div>
+          <div class="principle reveal">
+            <span class="icon-bubble icon-bubble--danger"><svg aria-hidden="true"><use href="#i-alert"/></svg></span>
+            <div>
+              <h3>Safety first</h3>
+              <p>In any doubt, the AI chooses the safer option and hands over to a person or points to 112 / 116 117. Medical AI tools must be certified as medical devices.</p>
+            </div>
+          </div>
+          <div class="principle reveal">
+            <span class="icon-bubble"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+            <div>
+              <h3>Nobody is left behind</h3>
+              <p>Every service is also available in person and by phone with a human, for everyone who prefers it.</p>
+            </div>
+          </div>
+          <div class="principle reveal">
+            <span class="icon-bubble"><svg aria-hidden="true"><use href="#i-follow"/></svg></span>
+            <div>
+              <h3>Regular checks</h3>
+              <p>We regularly review AI answers for mistakes and bias, and keep the knowledge base up to date.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-2"><a href="privacy.html">Read our privacy note for this website →</a></p>
+      </div>
+    </section>
+
+    <!-- ===================== CTA ===================== -->
+    <section class="section" style="padding-top:0" aria-label="Try the demos">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>See it for yourself</h2>
+            <p>All four demos run in your browser with example data. Nothing is sent or stored.</p>
+          </div>
+          <a class="btn btn--light" href="demos.html">Open the demos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="NeverSick – home">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F766E"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="14" r="6" fill="#5EEAD4"/></svg>
+            <span>Never<span>Sick</span></span>
+          </a>
+          <p>Your family doctor in Berlin. Personal care, supported by smart technology.</p>
+        </div>
+        <div>
+          <h2>Practice</h2>
+          <ul>
+            <li><a href="about.html">About us &amp; team</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>AI &amp; demos</h2>
+          <ul>
+            <li><a href="ai.html">AI in our practice</a></li>
+            <li><a href="demos.html#booking">Booking assistant</a></li>
+            <li><a href="demos.html#chatbot">Support chat</a></li>
+            <li><a href="demos.html#triage">Symptom check</a></li>
+            <li><a href="demos.html#phone">Phone assistant</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <address>
+            Musterstraße 12 (fictional)<br>
+            10115 Berlin<br>
+            <a href="tel:+493023125456">030 23125 456</a>
+          </address>
+          <ul style="margin-top:.8rem">
+            <li><a href="privacy.html">Privacy note</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mandatory notice: this is not a real practice -->
+      <div class="fiction-note">
+        <strong><svg aria-hidden="true"><use href="#i-info"/></svg> Fictional practice – student project, HTW Berlin. Not a real medical service.</strong>
+        <span>AWE Promptathon · WS 2026/27 · © <span data-year>2026</span> NeverSick</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

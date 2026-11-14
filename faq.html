@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO basics – replace USERNAME in every URL with your GitHub user name (see README) -->
+  <title>FAQ – Appointments, prescriptions & sick notes | NeverSick Berlin</title>
+  <meta name="description" content="Answers to common questions about appointments, repeat prescriptions, sick notes, referrals, opening hours, emergencies and AI at NeverSick, a fictional family practice in Berlin.">
+  <link rel="canonical" href="https://USERNAME.github.io/neversick/faq.html">
+  <meta name="theme-color" content="#0F766E">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NeverSick">
+  <meta property="og:title" content="Frequently asked questions – NeverSick">
+  <meta property="og:description" content="Answers to common questions about appointments, repeat prescriptions, sick notes, referrals, opening hours, emergencies and AI at NeverSick, a fictional family practice in Berlin.">
+  <meta property="og:url" content="https://USERNAME.github.io/neversick/faq.html">
+  <meta property="og:image" content="https://USERNAME.github.io/neversick/assets/og-image.png">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+
+  <!-- Structured data (Schema.org JSON-LD) for search engines and AI assistants -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://USERNAME.github.io/neversick/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "FAQ",
+            "item": "https://USERNAME.github.io/neversick/faq.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I book an appointment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can book online 24/7 with our AI booking assistant, or call us. Our AI phone assistant answers straight away, even outside opening hours. Choose your reason for the visit, a doctor and a time that suits you."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are you accepting new patients?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. NeverSick welcomes new patients with statutory or private health insurance. Please bring your health insurance card and, if you have one, your vaccination record and a list of your current medication to your first visit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get an appointment on the same day?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We keep same-day slots free every day for urgent cases. Our symptom pre-check or phone assistant helps decide whether you need one. In a life-threatening emergency, always call 112."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel or change an appointment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the link in your confirmation, tell our chat assistant, or call us. Please cancel at least 24 hours in advance, so another patient can have the slot."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I order a repeat prescription?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Order it through our chat or phone assistant at any time. A doctor checks every request. The e-prescription is usually ready on your health insurance card or in the e-prescription app on the next working day."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I get a sick note?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A sick note (certificate of incapacity for work) needs a short consultation with a doctor: in person, by video or, if you are already our patient, by phone. The certificate is sent digitally to your health insurer. Your employer can retrieve it from there."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need a referral to see a specialist?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For many specialists a referral from your family doctor is recommended, and for some, such as radiology, it is required. We write the referral, add a short summary and help you get a timely appointment if it is urgent."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Am I talking to a person or to an AI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our AI assistants always introduce themselves as AI. You can ask to speak to a member of our team at any time during opening hours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the AI make medical decisions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The AI only helps with organisation: booking, answering general questions and sorting how urgent a request is. Diagnoses, prescriptions and treatment decisions are always made by our doctors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens to my data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In our concept, all data is processed in line with the GDPR on servers in the EU, only used for your care and never sold. On this demo website no data is collected at all: every demo runs in your browser, with no cookies and no tracking."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are your opening hours?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Monday and Tuesday 8:00–18:00, Wednesday 8:00–13:00, Thursday 8:00–19:00 and Friday 8:00–14:00. Closed on weekends and public holidays. Our AI assistant takes bookings and answers questions 24/7."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do I do when the practice is closed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For urgent but not life-threatening problems, call the medical on-call service on 116 117 (free of charge, available 24/7 in Germany). In a life-threatening emergency, call 112 immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is NeverSick a real practice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. NeverSick is a fictional practice created for the AWE Promptathon student project at HTW Berlin. It shows what a doctor's office of the future could look like. It does not offer real medical services, and all names, addresses and numbers are invented."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12.5 11h.01M16 11h.01"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 1 0-7.1 7.1L12 21.5l8.8-8.8a5 5 0 0 0 0-7.1z"/><path d="M7 12h2.5l1.5-2.5 2 4 1.5-1.5H17"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 7.1 7.1l1.4-2.3L21 15.5V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/></symbol>
+    <symbol id="i-stethoscope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="11" r="2"/></symbol>
+    <symbol id="i-follow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/><circle cx="12" cy="3.5" r="1"/></symbol>
+    <symbol id="i-syringe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l4 4M16 4l4 4M19 5l-9.5 9.5M14 6l4 4M7.5 12.5l4 4M11 7l6 6-8 8H3v-6z"/><path d="M5 19l-3 3"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M8.5 8.5l7 7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 21l1.5-6-6-2 1-2 7 .5L18 6a2 2 0 0 1 3 3l-5.5 4 .5 7-2 1-2-6"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4M9 14h.01M15 14h.01"/></symbol>
+    <symbol id="i-access" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.5"/><path d="M6 8.5l6 1.5 6-1.5M12 10v4l-3 6M12 14l3 6"/></symbol>
+    <symbol id="i-lab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5L21 7v10l-5.5-3.5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="NeverSick – home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F766E"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="14" r="6" fill="#5EEAD4"/></svg>
+        <span>Never<span>Sick</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="ai.html" class="nav-ai">AI in our practice</a></li>
+          <li><a href="demos.html">Try the demos</a></li>
+          <li><a href="faq.html" aria-current="page">FAQ</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== PAGE HEADER ===================== -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol><li><a href="index.html">Home</a></li><li><span aria-current="page">FAQ</span></li></ol>
+        </nav>
+        <span class="eyebrow">Frequently asked questions</span>
+        <h1 id="page-title">Quick answers to common questions</h1>
+        <p class="lead">Can't find your question? Ask our <a href="demos.html#chatbot">support assistant</a>. It knows all of these answers and more.</p>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ =====================
+         HOW TO EDIT: each question is one "accordion__item".
+         Copy a block, change the text, and give it a new unique id (faq-XX).
+         Keep the structured data in the <head> in sync (see README). -->
+    <section class="section" aria-label="Questions and answers">
+      <div class="container" style="max-width:860px">
+
+        <!-- Group 1: Appointments -->
+        <div class="faq-group reveal">
+          <h2><svg aria-hidden="true"><use href="#i-calendar"/></svg> Appointments</h2>
+          <div class="accordion">
+            <div class="accordion__item">
+              <h3><button class="accordion__trigger" id="faq-1-q" aria-expanded="false" aria-controls="faq-1">How do I book an appointment?</button></h3>
+              <div class="accordion__panel" id="faq-1" role="region" aria-labelledby="faq-1-q">
+                <p>You can book online 24/7 with our AI booking assistant, or call us. Our AI phone assistant answers straight away, even outside opening hours. Choose your reason for the visit, a doctor and a time that suits you.</p>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <h3><button class="accordion__trigger" id="faq-2-q" aria-expanded="false" aria-controls="faq-2">Are you accepting new patients?</button></h3>
+              <div class="accordion__panel" id="faq-2" role="region" aria-labelledby="faq-2-q">
+                <p>Yes. NeverSick welcomes new patients with statutory or private health insurance. Please bring your health insurance card and, if you have one, your vaccination record and a list of your current medication to your first visit.</p>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <h3><button class="accordion__trigger" id="faq-3-q" aria-expanded="false" aria-controls="faq-3">Can I get an appointment on the same day?</button></h3>
+              <div class="accordion__panel" id="faq-3" role="region" aria-labelledby="faq-3-q">
+                <p>Yes. We keep same-day slots free every day for urgent cases. Our symptom pre-check or phone assistant helps decide whether you need one. In a life-threatening emergency, always call 112.</p>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <h3><button class="accordion__trigger" id="faq-4-q" aria-expanded="false" aria-controls="faq-4">How do I cancel or change an appointment?</button></h3>
+              <div class="accordion__panel" id="faq-4" role="region" aria-labelledby="faq-4-q">
+                <p>Use the link in your confirmation, tell our chat assistant, or call us. Please cancel at least 24 hours in advance, so another patient can have the slot.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 2: Prescriptions & sick notes -->
+        <div class="faq-group reveal">
+          <h2><svg aria-hidden="true"><use href="#i-pill"/></svg> Prescriptions &amp; sick notes</h2>
+          <div class="accordion">
+            <div class="accordion__item">
+              <h3><button class="accordion__trigger" id="faq-5-q" aria-expanded="false" aria-controls="faq-5">How do I order a repeat prescription?</button></h3>
+              <div class="accordion__panel" id="faq-5" role="region" aria-labelledby="faq-5-q">
+                <p>Order it through our chat or phone assistant at any time. A doctor checks every request. The e-prescription is usually ready on your health insurance card or in the e-prescription app on the next working day.</p>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <h3><button class="accordion__trigger" id="faq-6-q" aria-expanded="false" aria-controls="faq-6">How do I get a sick note?</button></h3>
+              <div class="accordion__panel" id="faq-6" role="region" aria-labelledby="faq-6-q">
+                <p>A sick note (certificate of incapacity for work) needs a short consultation with a doctor: in person, by video or, if you are already our patient, by phone. The certificate is sent digitally to your health insurer. Your employer can retrieve it from there.</p>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <h3><button class="accordion__trigger" id="faq-7-q" aria-expanded="false" aria-controls="faq-7">Do I need a referral to see a specialist?</button></h3>
+              <div class="accordion__panel" id="faq-7" role="region" aria-labelledby="faq-7-q">
+                <p>For many specialists a referral from your family doctor is recommended, and for some, such as radiology, it is required. We write the referral, add a short summary and help you get a timely appointment if it is urgent.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 3: AI & privacy -->
+        <div class="faq-group reveal">
+          <h2><svg aria-hidden="true"><use href="#i-sparkle"/></svg> AI &amp; your data</h2>
+          <div class="accordion">
+            <div class="accordion__item">
+              <h3><button class="accordion__trigger" id="faq-8-q" aria-expanded="false" aria-controls="faq-8">Am I talking to a person or to an AI?</button></h3>
+              <div class="accordion__panel" id="faq-8" role="region" aria-labelledby="faq-8-q">
+                <p>Our AI assistants always introduce themselves as AI. You can ask to speak to a member of our team at any time during opening hours.</p>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <h3><button class="accordion__trigger" id="faq-9-q" aria-expanded="false" aria-controls="faq-9">Does the AI make medical decisions?</button></h3>
+              <div class="accordion__panel" id="faq-9" role="region" aria-labelledby="faq-9-q">
+                <p>No. The AI only helps with organisation: booking, answering general questions and sorting how urgent a request is. Diagnoses, prescriptions and treatment decisions are always made by our doctors.</p>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <h3><button class="accordion__trigger" id="faq-10-q" aria-expanded="false" aria-controls="faq-10">What happens to my data?</button></h3>
+              <div class="accordion__panel" id="faq-10" role="region" aria-labelledby="faq-10-q">
+                <p>In our concept, all data is processed in line with the GDPR on servers in the EU, only used for your care and never sold. On this demo website no data is collected at all: every demo runs in your browser, with no cookies and no tracking.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 4: Practice & emergencies -->
+        <div class="faq-group reveal">
+          <h2><svg aria-hidden="true"><use href="#i-clock"/></svg> Opening hours &amp; emergencies</h2>
+          <div class="accordion">
+            <div class="accordion__item">
+              <h3><button class="accordion__trigger" id="faq-11-q" aria-expanded="false" aria-controls="faq-11">What are your opening hours?</button></h3>
+              <div class="accordion__panel" id="faq-11" role="region" aria-labelledby="faq-11-q">
+                <p>Monday and Tuesday 8:00–18:00, Wednesday 8:00–13:00, Thursday 8:00–19:00 and Friday 8:00–14:00. Closed on weekends and public holidays. Our AI assistant takes bookings and answers questions 24/7.</p>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <h3><button class="accordion__trigger" id="faq-12-q" aria-expanded="false" aria-controls="faq-12">What do I do when the practice is closed?</button></h3>
+              <div class="accordion__panel" id="faq-12" role="region" aria-labelledby="faq-12-q">
+                <p>For urgent but not life-threatening problems, call the medical on-call service on 116 117 (free of charge, available 24/7 in Germany). In a life-threatening emergency, call 112 immediately.</p>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <h3><button class="accordion__trigger" id="faq-13-q" aria-expanded="false" aria-controls="faq-13">Is NeverSick a real practice?</button></h3>
+              <div class="accordion__panel" id="faq-13" role="region" aria-labelledby="faq-13-q">
+                <p>No. NeverSick is a fictional practice created for the AWE Promptathon student project at HTW Berlin. It shows what a doctor's office of the future could look like. It does not offer real medical services, and all names, addresses and numbers are invented.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="NeverSick – home">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F766E"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="14" r="6" fill="#5EEAD4"/></svg>
+            <span>Never<span>Sick</span></span>
+          </a>
+          <p>Your family doctor in Berlin. Personal care, supported by smart technology.</p>
+        </div>
+        <div>
+          <h2>Practice</h2>
+          <ul>
+            <li><a href="about.html">About us &amp; team</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>AI &amp; demos</h2>
+          <ul>
+            <li><a href="ai.html">AI in our practice</a></li>
+            <li><a href="demos.html#booking">Booking assistant</a></li>
+            <li><a href="demos.html#chatbot">Support chat</a></li>
+            <li><a href="demos.html#triage">Symptom check</a></li>
+            <li><a href="demos.html#phone">Phone assistant</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <address>
+            Musterstraße 12 (fictional)<br>
+            10115 Berlin<br>
+            <a href="tel:+493023125456">030 23125 456</a>
+          </address>
+          <ul style="margin-top:.8rem">
+            <li><a href="privacy.html">Privacy note</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Mandatory notice: this is not a real practice -->
+      <div class="fiction-note">
+        <strong><svg aria-hidden="true"><use href="#i-info"/></svg> Fictional practice – student project, HTW Berlin. Not a real medical service.</strong>
+        <span>AWE Promptathon · WS 2026/27 · © <span data-year>2026</span> NeverSick</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
