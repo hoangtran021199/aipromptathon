@@ -62,6 +62,7 @@
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 [id] { scroll-margin-top: 84px; } /* jump links (#emergency …) stop below the sticky header */
+[hidden] { display: none !important; } /* "hidden" must win over classes like .btn that set display */
 
 body {
   margin: 0;
@@ -747,6 +748,57 @@ a:hover { color: var(--primary-dark); }
 .actions-list li.is-flag { border-color: #FDE68A; background: var(--warning-light); }
 .actions-list li.is-flag::before { background: var(--warning); border-color: var(--warning); }
 .actions-list strong { display: block; font-size: .85rem; }
+
+/* ---------- 33. Live AI first assessment (MedGemma via Ollama) ------ */
+/* Note shown instead of the live AI (e.g. on GitHub Pages) */
+.live-note {
+  display: flex; gap: .6rem; align-items: flex-start; font-size: var(--fs-sm); padding: .75rem 1rem; margin-bottom: 1rem;
+  border-radius: var(--radius-sm); background: var(--secondary-light); color: #1E3A8A; border: 1px solid #BFDBFE;
+}
+.live-note svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--secondary); }
+.live-note p { margin: 0; }
+.live-note code { background: rgba(255,255,255,.7); padding: .05rem .35rem; border-radius: 4px; font-size: .9em; }
+.live-note .link-btn { min-height: auto; padding: 0; color: #1E40AF; }
+
+/* Red 112 bar sits directly on top of the chat window */
+.live-triage .triage__sos { border-radius: 20px 20px 0 0; }
+.live-triage .chat { border-top-left-radius: 0; border-top-right-radius: 0; border-top: 0; }
+.chat__title .badge { margin-left: .35rem; vertical-align: middle; font-size: .7rem; padding: .1rem .5rem; }
+
+/* Status pill: Ready / Thinking… / Loading AI model… / Offline */
+.live-status { font-weight: 700; }
+.live-status::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: .3rem; background: currentColor; vertical-align: middle; }
+.live-status[data-state="ready"] { color: var(--success); }
+.live-status[data-state="busy"], .live-status[data-state="loading"] { color: var(--warning); }
+.live-status[data-state="offline"] { color: var(--danger); }
+
+/* "Nova is thinking… 23 s" row */
+.live-thinking { display: flex; align-items: center; gap: .6rem; align-self: flex-start; max-width: 92%; }
+.live-thinking__text { font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* Text area + Stop / Send buttons */
+.chat__form--live { align-items: flex-end; }
+.chat__form--live textarea {
+  flex: 1; min-width: 0; min-height: 52px; max-height: 140px; resize: vertical; padding: .7rem 1rem;
+  border: 1.5px solid var(--border); border-radius: 16px; font: inherit; line-height: 1.45; background: var(--surface); color: var(--text);
+}
+.chat__form--live textarea:focus { border-color: var(--secondary); outline: none; box-shadow: 0 0 0 3px var(--secondary-light); }
+.chat__form--live textarea:disabled { background: var(--bg); }
+.chat__actions { display: flex; gap: .4rem; }
+.chat__actions .btn { min-height: 48px; padding-inline: 1rem; }
+.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+/* Urgency badge inside an AI answer */
+.urgency { display: inline-block; font-weight: 800; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; color: #fff; padding: .3rem .8rem; border-radius: var(--radius-pill); }
+.urgency--emergency { background: var(--danger); }
+.urgency--urgent { background: var(--warning); }
+.urgency--regular { background: var(--success); }
+.msg .result__summary { margin-top: .6rem; padding: .75rem .9rem; }
+.msg .result__summary p { margin: 0 0 .3rem; }
+.live-switch { margin: .25rem 0 0; font-size: var(--fs-sm); }
+.live-actions { align-self: stretch; margin: .2rem 0 .4rem; }
+.live-actions .btn { min-height: 42px; padding: .5rem 1rem; font-size: .925rem; }
+.live-triage .disclaimer { margin-top: .9rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .msg, .line, .confirm-card { animation: none; }

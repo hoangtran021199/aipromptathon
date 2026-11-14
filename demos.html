@@ -28,6 +28,7 @@
   <script src="js/booking.js" defer></script>
   <script src="js/chatbot.js" defer></script>
   <script src="js/triage.js" defer></script>
+  <script src="js/live-triage.js" defer></script>
   <script src="js/phone.js" defer></script>
 
   <!-- Structured data (Schema.org JSON-LD) for search engines and AI assistants -->
@@ -235,6 +236,41 @@
           <div class="demo">
             <div>
               <div class="demo-banner"><svg aria-hidden="true"><use href="#i-alert"/></svg><p><strong>Demo, not medical advice.</strong> This tool does not give a diagnosis. In an emergency, always call 112.</p></div>
+
+              <!-- Shown when the live AI isn't available (e.g. on GitHub Pages). Filled by js/live-triage.js -->
+              <div class="live-note" id="live-note" hidden></div>
+
+              <!-- LIVE AI first assessment: MedGemma running locally via Ollama (js/live-triage.js).
+                   Only shown when the local demo server (local-ai/server.py) is running. -->
+              <div class="live-triage" id="live-triage" hidden>
+                <div class="triage__sos">
+                  <span>Life-threatening emergency?</span>
+                  <a href="tel:112">Call 112</a>
+                </div>
+                <div class="chat chat--live">
+                  <div class="chat__head">
+                    <span class="chat__avatar"><svg aria-hidden="true"><use href="#i-bot"/></svg></span>
+                    <div>
+                      <div class="chat__title">Nova · AI first assessment <span class="badge badge--ai">Live AI</span></div>
+                      <div class="chat__sub">MedGemma, running locally on this laptop · <span class="live-status" data-state="loading" aria-live="polite">Starting…</span></div>
+                    </div>
+                    <button class="chat__reset" type="button" data-live="restart">Restart</button>
+                  </div>
+                  <div class="chat__log" role="log" aria-live="polite" aria-label="First assessment conversation"></div>
+                  <!-- This form never sends data to the internet: only to the local server on this laptop -->
+                  <form class="chat__form chat__form--live" action="#" autocomplete="off">
+                    <label class="visually-hidden" for="live-input">Describe your symptoms</label>
+                    <textarea id="live-input" rows="2" maxlength="1000" placeholder="e.g. I've had a sore throat and fever since yesterday"></textarea>
+                    <div class="chat__actions">
+                      <button class="btn btn--dark chat__stop" type="button" data-live="stop" hidden>Stop</button>
+                      <button class="btn btn--ai" type="submit">Send</button>
+                    </div>
+                  </form>
+                </div>
+                <p class="disclaimer"><svg aria-hidden="true"><use href="#i-info"/></svg><span><strong>Demo for a student project, not medical advice.</strong> The AI gives an urgency level, never a diagnosis, and can make mistakes. Please don't enter real personal data. In an emergency, call 112.</span></p>
+                <p class="live-switch"><button type="button" class="link-btn" data-live="to-scripted">Use the scripted symptom check instead</button></p>
+              </div>
+
               <div class="triage" id="triage-app">
                 <!-- Always visible emergency bar -->
                 <div class="triage__sos">
@@ -258,6 +294,8 @@
                 <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span>"Not sure" always leads to the more urgent level</span></li>
                 <li><svg aria-hidden="true"><use href="#i-shield"/></svg><span>No diagnosis, ever</span></li>
               </ul>
+              <h2>Live AI version</h2>
+              <p>In the local demo this tab uses <strong>MedGemma</strong>, Google's open medical AI model, running on the laptop with <strong>Ollama</strong>. It asks a few questions, gives an urgency level and writes a short summary for the doctor. <strong>No data leaves the computer.</strong></p>
               <p><a href="ai.html#triage">How AI triage works →</a></p>
             </aside>
           </div>

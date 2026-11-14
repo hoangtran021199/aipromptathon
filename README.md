@@ -45,8 +45,12 @@ It shows how AI can support a doctor's office in five areas:
 │   ├── demos.js      Tabs on the demos page + a small chat helper
 │   ├── booking.js    Booking assistant demo
 │   ├── chatbot.js    Support chatbot demo
-│   ├── triage.js     Symptom check demo
+│   ├── triage.js     Symptom check demo (scripted, works everywhere)
+│   ├── live-triage.js LIVE AI first assessment (MedGemma via the local server)
 │   └── phone.js      Phone assistant demo
+├── local-ai/         Only used for the LOCAL live-AI demo (see below)
+│   ├── server.py     Local server: serves the site + forwards chats to Ollama
+│   └── system_prompt.txt  The rules the AI assistant follows
 └── assets/
     ├── logo.svg, favicon.svg
     └── og-image.png  Preview image when the link is shared (1200 × 630)
@@ -63,6 +67,83 @@ python -m http.server 8080
 ```
 
 Then open <http://localhost:8080> in your browser. (Alternative with Node.js: `npx serve`.)
+
+---
+
+## Live AI demo (local only): MedGemma + Ollama
+
+On GitHub Pages the symptom check is the scripted demo. On your own laptop it can run with a **real medical AI model**, [MedGemma](https://developers.google.com/health-ai-developer-foundations/medgemma) by Google, through [Ollama](https://ollama.com). **No cloud API is used, and no data leaves the computer.**
+
+### Start it (3 steps)
+
+1. **Start Ollama.** Open the Ollama app; it runs in the background (tray icon). Check it with `ollama --version`.
+2. **Download the model (once, 3.3 GB):**
+   ```bash
+   ollama pull medgemma:4b
+   ```
+3. **Start the local demo server** in the project folder, then open <http://localhost:8080/demos.html#triage>:
+   ```bash
+   python local-ai/server.py
+   ```
+   The Symptom check tab now shows the **Live AI** chat. Stop the server with `Ctrl + C`.
+
+> Tip for the presentation: send one test message before recording. The first answer loads the model into memory (+20–60 s); after that it stays loaded for 30 minutes.
+
+### Hardware
+
+Tested on an Intel Core i7-8665U laptop (4 cores, no graphics card Ollama can use) with 16 GB RAM:
+
+| | MedGemma v1 4B (`medgemma:4b`, default) | MedGemma 1.5 4B (`medgemma1.5`) |
+|---|---|---|
+| Memory while loaded (measured with `ollama ps`) | 2.9 GB RAM | 2.9 GB RAM |
+| Hidden "thinking" before each reply | none | 300–1,100 tokens |
+| Time per reply on this laptop | **20–45 s** | **1.5–5 min** |
+| Red-flag reply (safety check in code) | under 1 s | under 1 s |
+
+Minimum: 8 GB RAM (16 GB recommended), about 3.5 GB free disk per model. A supported graphics card (e.g. NVIDIA) or an Apple Silicon Mac makes replies much faster, but isn't required.
+
+To try MedGemma 1.5 instead (slower), start the server like this:
+```bash
+set NEVERSICK_MODEL=medgemma1.5        (Windows cmd)
+$env:NEVERSICK_MODEL="medgemma1.5"     (PowerShell)
+python local-ai/server.py
+```
+
+### How it works
+
+```
+Browser (demos.html, js/live-triage.js)
+   │  1. GET  /api/local-ai/status   → is Ollama running, is the model installed?
+   │  2. POST /api/local-ai/chat     → the conversation (only user + assistant messages)
+   ▼
+local-ai/server.py  (Python standard library, listens on 127.0.0.1 only)
+   │  • safety check: red-flag words → fixed "EMERGENCY, call 112" answer, no AI involved
+   │  • adds the system prompt (local-ai/system_prompt.txt) + a step instruction:
+   │      patient messages 1–2 → "ask 1–3 questions about …",  message 3 → "write the assessment"
+   │  • removes hidden reasoning and stray instructions from the model's output
+   ▼
+Ollama (localhost:11434) → MedGemma, running on the laptop's CPU
+```
+
+If the local server isn't running (e.g. on GitHub Pages), the page automatically shows the scripted demo with the note *"Live AI only available in the local demo"*.
+
+### Why these design decisions
+
+| Decision | Why |
+|---|---|
+| Small Python proxy instead of the browser calling Ollama directly | Same address for site and API, so no CORS / `OLLAMA_ORIGINS` setup and no Ollama restart. Standard library only, nothing to install. The system prompt and safety logic can't be changed from the browser. |
+| MedGemma v1 as default instead of 1.5 | MedGemma 1.5 always writes long hidden reasoning before answering. Ollama can't cut it short: its "think: false" option has no effect on this model, and the special end-of-reasoning token can't be inserted in raw mode (it's split into 5 text pieces). On a laptop CPU that means minutes per reply. |
+| Red flags are checked by code, not by the AI | In tests, the 4B model rated clear stroke signs as "urgent" instead of "emergency". Safety-critical rules must not depend on a small model: the server answers "call 112" in under a second. |
+| The server controls the conversation steps | Given only the prompt, the model gave an assessment straight away or repeated questions. A short instruction per step ("ask about duration and severity", then "assess now") made it reliable. |
+| Hidden reasoning is never shown | It may contain guesses about illnesses. The assistant must never give diagnoses. |
+| Streaming + progress indicator + Stop button | Answers take 20–45 s on a CPU. Text appears word by word, a timer explains the wait, and the user can stop. |
+| No logging | The server never prints or saves chat content. Ollama runs locally; the chat exists only in the open browser tab. |
+
+### Limits (honest list for the presentation)
+
+- A 4B model can still make mistakes. It sometimes re-asks something the patient already said, or asks an unfitting question (e.g. pregnancy for an elderly patient).
+- The red-flag check uses word lists. It catches clear phrases ("chest pain", "slurred speech"), but not every possible wording. The model and the "if unsure, choose the more urgent level" rule are the second line of defence.
+- MedGemma is a research model and is **not approved for clinical use**. This is a student demo, not medical advice.
 
 ---
 

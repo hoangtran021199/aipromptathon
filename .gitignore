@@ -1,5 +1,6 @@
 # Local editor / tool settings (not part of the website)
 .claude/
 .vscode/
+__pycache__/
 .DS_Store
 Thumbs.db
