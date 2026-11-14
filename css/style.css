@@ -61,6 +61,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+[id] { scroll-margin-top: 84px; } /* jump links (#emergency …) stop below the sticky header */
 
 body {
   margin: 0;
@@ -322,7 +323,7 @@ a:hover { color: var(--primary-dark); }
 .emergency-box h2 svg { width: 24px; height: 24px; }
 .emergency-number { display: flex; align-items: baseline; gap: .75rem; padding: .6rem 0; border-bottom: 1px solid #F5C2C2; }
 .emergency-number:last-of-type { border-bottom: 0; }
-.emergency-number strong { font-size: 1.6rem; min-width: 4.5ch; }
+.emergency-number strong { font-size: 1.6rem; min-width: 4.5ch; white-space: nowrap; flex-shrink: 0; } /* never split "116 117" */
 .emergency-number--112 strong { color: var(--danger); }
 .emergency-number--116 strong { color: var(--warning); }
 
@@ -575,6 +576,7 @@ a:hover { color: var(--primary-dark); }
 .tabs__list {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: .5rem; margin-bottom: 1.5rem;
   background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: .4rem; box-shadow: var(--shadow);
+  scroll-margin-top: 84px; /* stay below the sticky header */
 }
 @media (min-width: 760px) { .tabs__list { grid-template-columns: repeat(4, 1fr); } }
 .tabs__tab {

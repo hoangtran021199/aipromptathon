@@ -65,7 +65,12 @@ NS.initTabs = function () {
     if (panels.some((p) => p.id === id)) { select(id, { updateHash: false }); return true; }
     return false;
   };
-  if (!fromHash()) select(panels[0].id, { updateHash: false });
+  if (fromHash()) {
+    // Arriving from a link like demos.html#booking: show the tab bar too, not just the panel
+    requestAnimationFrame(() => document.querySelector('.tabs__list').scrollIntoView({ block: 'start' }));
+  } else {
+    select(panels[0].id, { updateHash: false });
+  }
   window.addEventListener('hashchange', () => { if (fromHash()) document.getElementById(location.hash.slice(1)).scrollIntoView({ block: 'start' }); });
 };
 

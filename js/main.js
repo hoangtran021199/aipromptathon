@@ -28,6 +28,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     toggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
 
+    // Close the menu when keyboard focus moves out of it (e.g. tabbing past the last link)
+    nav.addEventListener('focusout', (e) => {
+      if (nav.classList.contains('is-open') && e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== toggle) {
+        setOpen(false);
+      }
+    });
+
     // Close the menu with the Escape key and return focus to the button
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) {
