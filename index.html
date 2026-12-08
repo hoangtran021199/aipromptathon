@@ -9,7 +9,7 @@
   <title>NeverSick – Family Doctor (GP) in Berlin | Fictional student project</title>
   <meta name="description" content="NeverSick is a fictional general practice (family doctor) in Berlin-Mitte. Book appointments 24/7 with our AI assistant, get quick answers, and be referred to specialists when needed. Student project, HTW Berlin.">
   <link rel="canonical" href="https://hoangtran021199.github.io/aipromptathon/">
-  <meta name="theme-color" content="#0F766E">
+  <meta name="theme-color" content="#1F4D3A">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
   <!-- ===== Open Graph / social preview ===== -->
@@ -102,6 +102,10 @@
     <symbol id="i-access" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.5"/><path d="M6 8.5l6 1.5 6-1.5M12 10v4l-3 6M12 14l3 6"/></symbol>
     <symbol id="i-lab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></symbol>
     <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5L21 7v10l-5.5-3.5"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-spark4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 9.5-4.6 2.6-6.9 4.9-7.5 9.5-.6-4.6-2.9-6.9-7.5-9.5 4.6-2.6 6.9-4.9 7.5-9.5z"/></symbol>
   </svg>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -110,7 +114,7 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="index.html" aria-label="NeverSick – home">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F766E"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="14" r="6" fill="#5EEAD4"/></svg>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M30 54C12 50 6 34 10 16c14 2 24 12 22 30" fill="#9DB88A"/><path d="M32 54c-2-20 8-36 26-42 4 20-6 38-26 42z" fill="#4E7A55"/><path d="M32 54c2-12 8-22 18-30" stroke="#E4EBDD" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
         <span>Never<span>Sick</span></span>
       </a>
 
@@ -129,83 +133,82 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
+
+      <a class="btn btn--primary header-cta" href="demos.html#booking">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> Book appointment
+      </a>
     </div>
   </header>
 
   <main id="main">
 
-    <!-- ===================== HERO ===================== -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
-      <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
-
+    <!-- ===================== HERO =====================
+         Photo + floating assistant card. The links lead to the same demos as before
+         (support chatbot = demos.html#chatbot). -->
+    <section class="hero hero--photo" aria-labelledby="hero-title">
       <div class="container hero__grid">
         <div>
-          <span class="badge badge--ai"><svg width="14" height="14" aria-hidden="true"><use href="#i-sparkle"/></svg> The doctor's office of the future</span>
-          <h1 id="hero-title" style="margin-top:1rem">Your family doctor in Berlin. <span>Here for you, day and night.</span></h1>
-          <p class="lead">At NeverSick, our doctors take time for you. Our AI assistants handle the waiting lines, phone queues and paperwork, so you get help faster and we can focus on what matters: your health.</p>
+          <span class="pill-eyebrow">Personal. Digital. Here for you.</span>
+          <h1 id="hero-title">Your health. <span>A good start.</span></h1>
+          <p class="lead">Modern medicine and personal care, simply connected. Your family doctor in Berlin, supported by AI around the clock.</p>
 
           <div class="btn-row">
-            <a class="btn btn--primary" href="demos.html#booking">
+            <a class="btn btn--primary" href="demos.html#triage">
+              <svg aria-hidden="true"><use href="#i-laptop"/></svg> Digital first consultation
+            </a>
+            <a class="btn btn--ghost" href="demos.html#booking">
               <svg aria-hidden="true"><use href="#i-calendar"/></svg> Book an appointment
             </a>
-            <a class="btn btn--ghost" href="demos.html#chatbot">
-              <svg aria-hidden="true"><use href="#i-chat"/></svg> Ask our assistant
-            </a>
           </div>
 
-          <p class="hero__note">
-            <svg aria-hidden="true"><use href="#i-shield"/></svg>
-            AI helps with organisation. Medical decisions are always made by our doctors.
-          </p>
+          <p class="hero__steps">Describe symptoms<span aria-hidden="true">·</span>Find a slot<span aria-hidden="true">·</span>Arrive prepared</p>
+          <p class="hero__sos">Emergency? Call <a href="tel:112">112</a> · On-call service <a href="tel:116117">116 117</a></p>
         </div>
 
-        <!-- Illustration: a small mock-up of the booking assistant (decorative) -->
-        <div class="hero-visual" aria-hidden="true">
-          <div class="hero-visual__card">
-            <div class="hero-visual__top">
-              <div class="hero-visual__avatar"><svg><use href="#i-bot"/></svg></div>
-              <div>
-                <div class="hero-visual__name">Nova · NeverSick assistant</div>
-                <div class="hero-visual__status">Online 24/7</div>
-              </div>
+        <div class="hero-media">
+          <img class="hero-media__photo" src="assets/hero-doctor.jpg" width="454" height="651"
+               alt="Smiling doctor in a white coat with a stethoscope at the practice reception">
+
+          <aside class="assist-card" aria-labelledby="assist-title">
+            <div class="assist-card__head">
+              <svg aria-hidden="true"><use href="#i-spark4"/></svg>
+              <span id="assist-title" class="assist-card__title">Your digital practice assistant</span>
+              <span class="assist-card__badge">AI assistant</span>
             </div>
-            <div class="bubble bubble--bot">Hi! What can I help you with today?</div>
-            <div class="bubble bubble--user">I need an appointment for a check-up.</div>
-            <div class="bubble bubble--bot">Sure! Here are free slots this week:</div>
-            <div class="bubble-slots">
-              <span>Tue 09:30</span><span class="is-picked">Wed 11:00</span><span>Thu 16:15</span>
+            <p class="assist-card__hello">Hello! How can we help you?</p>
+            <ul class="assist-card__list">
+              <li><a href="demos.html#triage"><svg aria-hidden="true"><use href="#i-file"/></svg> Describe your symptoms <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+              <li><a href="demos.html#booking"><svg aria-hidden="true"><use href="#i-calendar"/></svg> Book an appointment <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+              <li><a href="demos.html#chatbot"><svg aria-hidden="true"><use href="#i-chat"/></svg> Question about the practice <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+            </ul>
+            <div class="assist-card__foot">
+              <a class="assist-card__mic" href="demos.html#phone" aria-label="Talk to our phone assistant"><svg aria-hidden="true"><use href="#i-mic"/></svg></a>
             </div>
-            <div class="bubble bubble--user">Wednesday 11:00, please.</div>
-          </div>
-          <div class="hero-visual__float hero-visual__float--a"><svg><use href="#i-check"/></svg> Appointment confirmed</div>
-          <div class="hero-visual__float hero-visual__float--b"><svg><use href="#i-sparkle"/></svg> AI-assisted</div>
+            <p class="assist-card__note">AI helps with organisation. Medical decisions are always made by our doctors.</p>
+          </aside>
         </div>
       </div>
     </section>
 
     <!-- ===================== QUICK ACTIONS ===================== -->
-    <section class="quick-actions" aria-label="Quick actions">
+    <section class="quick-actions quick-actions--soft" aria-label="Quick actions">
       <div class="container grid grid--3">
+        <a class="card quick-card reveal" href="demos.html#triage">
+          <span class="icon-bubble"><svg aria-hidden="true"><use href="#i-laptop"/></svg></span>
+          <h2>Digital first consultation</h2>
+          <p class="muted">Describe your symptoms online in comfort and plan the next step together.</p>
+        </a>
+
         <a class="card quick-card reveal" href="demos.html#booking">
           <span class="icon-bubble"><svg aria-hidden="true"><use href="#i-calendar"/></svg></span>
-          <h2 style="font-size:var(--fs-lg)">Book an appointment</h2>
-          <p class="muted">Pick a reason, a doctor and a time that suits you, around the clock and with no waiting on hold.</p>
-          <span class="quick-card__more">Book now <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          <h2>Online appointments</h2>
+          <p class="muted">Find the right slot easily and flexibly, around the clock.</p>
         </a>
 
-        <a class="card quick-card quick-card--ai reveal" href="demos.html#chatbot">
-          <span class="icon-bubble icon-bubble--ai"><svg aria-hidden="true"><use href="#i-chat"/></svg></span>
-          <h2 style="font-size:var(--fs-lg)">Ask our assistant</h2>
-          <p class="muted">Repeat prescriptions, sick notes, opening hours: get quick answers to everyday questions in seconds.</p>
-          <span class="quick-card__more">Start a chat <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-
-        <a class="card quick-card quick-card--danger reveal" href="#emergency">
-          <span class="icon-bubble icon-bubble--danger"><svg aria-hidden="true"><use href="#i-alert"/></svg></span>
-          <h2 style="font-size:var(--fs-lg)">Emergency info</h2>
-          <p class="muted">In a life-threatening emergency, call <strong>112</strong> straight away. For urgent cases outside our hours: <strong>116 117</strong>.</p>
-          <span class="quick-card__more">What to do <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        <a class="card quick-card reveal" href="about.html">
+          <span class="icon-bubble"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+          <h2>Personally here for you</h2>
+          <p class="muted">An experienced practice team that takes time for you and supports you individually.</p>
         </a>
       </div>
     </section>
@@ -384,7 +387,7 @@
       <div class="footer-grid">
         <div>
           <a class="brand" href="index.html" aria-label="NeverSick – home">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0F766E"/><path d="M26 14h12v12h12v12H38v12H26V38H14V26h12z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="14" r="6" fill="#5EEAD4"/></svg>
+            <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M30 54C12 50 6 34 10 16c14 2 24 12 22 30" fill="#9DB88A"/><path d="M32 54c-2-20 8-36 26-42 4 20-6 38-26 42z" fill="#4E7A55"/><path d="M32 54c2-12 8-22 18-30" stroke="#E4EBDD" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
             <span>Never<span>Sick</span></span>
           </a>
           <p>Your family doctor in Berlin. Personal care, supported by smart technology.</p>
@@ -428,5 +431,9 @@
       </div>
     </div>
   </footer>
+  <!-- Floating button: opens the support chatbot (same place as before: demos.html#chatbot) -->
+  <a class="chat-fab" href="demos.html#chatbot" aria-label="Open the support chat">
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.4 1.2 4.6 3.1 6.1L4.3 21l4-2c1.2.4 2.4.6 3.7.6 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/><circle cx="8" cy="11.5" r="1.3" fill="#1F4D3A"/><circle cx="12" cy="11.5" r="1.3" fill="#1F4D3A"/><circle cx="16" cy="11.5" r="1.3" fill="#1F4D3A"/></svg>
+  </a>
 </body>
 </html>

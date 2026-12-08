@@ -12,21 +12,21 @@
 /* ---------- 1. Design tokens ---------------------------------------- */
 :root {
   /* Brand colours */
-  --primary: #0F766E;        /* teal – buttons, links (5.4:1 on white = WCAG AA) */
-  --primary-dark: #0B5A54;   /* hover state */
-  --primary-light: #CCFBF1;  /* soft tint for chips and cards */
-  --primary-soft: #E8F8F5;   /* very light section background */
-  --secondary: #2563EB;      /* blue – used ONLY for AI elements */
-  --secondary-light: #DBEAFE;
+  --primary: #1F4D3A;        /* deep forest green – buttons, links (9.6:1 on white) */
+  --primary-dark: #163A2B;   /* hover state */
+  --primary-light: #E4EBDD;  /* sage tint for chips, icon tiles */
+  --primary-soft: #F2EFE7;   /* warm light section background */
+  --secondary: #2E6A52;      /* sage green – used for AI elements */
+  --secondary-light: #E6EEE6;
   --accent: #F59E0B;         /* amber – highlights, "Demo" badges (use dark text) */
   --accent-light: #FEF3C7;
 
   /* Neutrals */
-  --bg: #F8FAFB;             /* page background */
+  --bg: #FAF7F2;             /* warm cream page background */
   --surface: #FFFFFF;        /* cards */
-  --text: #0F2A2E;           /* main text */
-  --text-muted: #4B5F63;     /* secondary text (6.5:1 on white) */
-  --border: #DCE5E7;
+  --text: #1B2E25;           /* main text */
+  --text-muted: #4E5B54;     /* secondary text (6.9:1 on white) */
+  --border: #E7E1D5;
 
   /* Status colours – reserved for triage / emergency info */
   --danger: #B91C1C;         /* emergency 112 */
@@ -45,14 +45,14 @@
   --fs-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
 
   /* Shape & depth */
-  --radius: 16px;
+  --radius: 18px;
   --radius-sm: 10px;
   --radius-pill: 999px;
-  --shadow: 0 1px 2px rgba(15, 42, 46, .06), 0 8px 24px rgba(15, 42, 46, .06);
-  --shadow-lg: 0 2px 4px rgba(15, 42, 46, .06), 0 18px 40px rgba(15, 42, 46, .10);
+  --shadow: 0 1px 2px rgba(31, 52, 40, .04), 0 8px 24px rgba(31, 52, 40, .05);
+  --shadow-lg: 0 2px 4px rgba(31, 52, 40, .05), 0 22px 48px rgba(31, 52, 40, .12);
 
   /* Layout */
-  --container: 1140px;
+  --container: 1240px;
   --gutter: 16px;
   --section-space: clamp(3.5rem, 2.5rem + 4vw, 6rem);
 }
@@ -812,3 +812,163 @@ a:hover { color: var(--primary-dark); }
 }
 .notice svg { width: 22px; height: 22px; flex-shrink: 0; margin-top: .1rem; }
 .notice p { margin: 0; }
+
+/* =====================================================================
+   17. Warm "Morgen" look (cream, forest green, sage)
+   ---------------------------------------------------------------------
+   Overrides placed last so they win over the base components above.
+   ===================================================================== */
+h1, h2, h3 { color: var(--primary-dark); }
+h1 { font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
+h2 { font-weight: 800; letter-spacing: -0.02em; }
+
+/* Header: cream bar, centred nav, CTA on the right */
+.site-header { background: rgba(250, 247, 242, .94); border-bottom: 1px solid transparent; }
+.site-header__inner { min-height: 80px; }
+.brand { color: var(--primary-dark); font-size: 1.45rem; letter-spacing: -0.02em; }
+.brand svg { width: 40px; height: 40px; }
+.brand span span { color: inherit; }
+.site-nav a { font-weight: 500; }
+.site-nav a:hover { background: transparent; color: var(--primary); text-decoration: underline; }
+.site-nav a[aria-current="page"] { background: transparent; color: var(--primary); font-weight: 700; }
+.site-nav .nav-ai { color: inherit; }
+.header-cta { display: none; }
+@media (min-width: 1000px) {
+  .site-nav { margin-inline: auto; }
+  .site-nav ul { gap: .4rem; }
+  .header-cta { display: inline-flex; min-height: 46px; padding: .6rem 1.2rem; }
+}
+
+/* Buttons: soft rounded rectangles instead of pills */
+.btn { border-radius: 12px; font-weight: 600; border-width: 1.5px; }
+.btn--primary { box-shadow: 0 8px 18px rgba(31, 77, 58, .22); }
+.btn--ghost { background: transparent; color: var(--primary-dark); border-color: var(--primary); }
+.btn--ghost:hover { background: var(--primary-light); }
+.btn--ai:hover { background: var(--primary-dark); }
+
+/* AI colours now share the green family */
+.badge--ai { color: var(--primary-dark); }
+.msg__who { color: var(--secondary); }
+.chat__head { background: linear-gradient(180deg, #F6F8F2, var(--surface)); }
+.cta-band { background: linear-gradient(135deg, var(--primary), #24573F 60%, #3D6B4F); }
+.site-footer { background: #17302A; }
+.site-footer .brand span span { color: inherit; }
+.icon-bubble { border-radius: 14px; background: var(--primary-light); color: var(--primary); }
+.icon-bubble--ai { background: var(--secondary-light); color: var(--secondary); }
+.card { border-radius: 18px; }
+
+/* ---- Home hero (photo + assistant card) ---- */
+.hero--photo {
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem) clamp(2.5rem, 2rem + 3vw, 4rem);
+  background:
+    radial-gradient(ellipse 60% 70% at 20% 40%, #FBF8F3 0%, transparent 70%),
+    linear-gradient(90deg, #F7F2EA 0%, #F3ECE1 55%, #EADFCF 100%);
+}
+.hero--photo .hero__grid { gap: 2rem; }
+@media (min-width: 960px) {
+  .hero--photo .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+}
+.pill-eyebrow {
+  display: inline-block; padding: .45rem 1.1rem; border-radius: var(--radius-pill);
+  background: var(--primary-light); color: var(--primary-dark);
+  font-size: .8rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+}
+.hero--photo h1 { font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.4rem); margin: 1.4rem 0 1.2rem; }
+.hero--photo h1 span { display: block; }
+.hero--photo .lead { max-width: 34rem; color: var(--text-muted); }
+.hero--photo .btn-row { margin-top: 1.8rem; }
+.hero__steps { margin: 1.4rem 0 0; color: var(--text-muted); font-size: .98rem; }
+.hero__steps span[aria-hidden] { margin-inline: .45rem; }
+.hero__sos { margin-top: .9rem; font-size: var(--fs-sm); color: var(--text-muted); }
+.hero__sos a { color: var(--danger); font-weight: 700; }
+
+.hero-media { position: relative; min-height: 420px; }
+.hero-media__photo {
+  width: 100%; height: 100%; max-height: 600px; object-fit: cover; object-position: center top;
+  border-radius: 24px;
+}
+@media (min-width: 960px) {
+  .hero-media { min-height: 560px; }
+  .hero-media__photo {
+    position: absolute; inset: 0 auto 0 0; width: 68%; height: 100%; max-height: none; border-radius: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 85%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 85%, transparent 100%);
+  }
+}
+
+/* The assistant card that floats over the photo */
+.assist-card {
+  position: relative; margin-top: -3rem; margin-inline: auto; max-width: 420px;
+  background: var(--surface); border-radius: 22px; padding: 1.5rem;
+  box-shadow: var(--shadow-lg); border: 1px solid rgba(231, 225, 213, .7);
+}
+@media (min-width: 960px) {
+  .assist-card { position: absolute; right: 0; top: 50%; transform: translateY(-50%); margin: 0; width: 380px; }
+}
+.assist-card__head { display: grid; grid-template-columns: auto 1fr; gap: .2rem .7rem; align-items: center; }
+.assist-card__head svg { width: 26px; height: 26px; color: var(--primary); grid-row: span 2; align-self: start; margin-top: .1rem; }
+.assist-card__title { font-weight: 800; font-size: 1.15rem; color: var(--primary-dark); line-height: 1.25; }
+.assist-card__badge { justify-self: start; font-size: .75rem; font-weight: 600; padding: .1rem .6rem; border-radius: var(--radius-pill); background: var(--primary-light); color: var(--primary-dark); }
+.assist-card__hello { margin: 1.1rem 0 .9rem; font-size: 1.05rem; }
+.assist-card__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.assist-card__list a {
+  display: flex; align-items: center; gap: .9rem; padding: .85rem 1rem; border-radius: 12px;
+  background: #EEF2EA; color: var(--text); text-decoration: none; font-weight: 500;
+  transition: background .2s, transform .2s;
+}
+.assist-card__list a:hover { background: var(--primary-light); transform: translateX(2px); color: var(--primary-dark); }
+.assist-card__list svg { width: 22px; height: 22px; flex-shrink: 0; color: var(--primary); }
+.assist-card__list .chev { margin-left: auto; width: 18px; height: 18px; color: var(--primary-dark); }
+.assist-card__foot { position: relative; margin-top: 1.3rem; display: flex; justify-content: center; }
+.assist-card__foot::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--border); }
+.assist-card__mic {
+  position: relative; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--primary-light); color: var(--primary-dark); text-decoration: none;
+}
+.assist-card__mic:hover { background: #D5E0CC; color: var(--primary-dark); }
+.assist-card__mic svg { width: 22px; height: 22px; }
+.assist-card__note { margin: .9rem 0 0; font-size: .8rem; color: var(--text-muted); text-align: center; }
+
+/* Feature cards under the hero */
+.quick-actions--soft { margin-top: 0; padding-block: clamp(2rem, 1.5rem + 2vw, 3rem) 0; }
+.quick-actions--soft .quick-card { box-shadow: none; border-color: var(--border); }
+.quick-actions--soft .quick-card:hover { border-color: var(--primary); box-shadow: var(--shadow); }
+.quick-actions--soft .quick-card h2 { font-size: 1.55rem; margin-bottom: .45rem; }
+.quick-actions--soft .icon-bubble { width: 64px; height: 56px; }
+.quick-actions--soft .icon-bubble svg { width: 30px; height: 30px; }
+
+/* Floating chat button (opens the support chatbot, as before) */
+.chat-fab {
+  position: fixed; right: clamp(1rem, 2vw, 1.75rem); bottom: clamp(1rem, 2vw, 1.75rem); z-index: 60;
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--primary); color: #fff; box-shadow: 0 10px 26px rgba(31, 77, 58, .35);
+  transition: transform .2s, background .2s;
+}
+.chat-fab:hover { background: var(--primary-dark); color: #fff; transform: translateY(-2px) scale(1.04); }
+.chat-fab svg { width: 30px; height: 30px; }
+@media (min-width: 960px) {
+  .hero--photo .hero__grid { align-items: stretch; }
+  .hero--photo .hero__grid > :first-child { align-self: center; }
+  .hero--photo .hero-media { margin-block: calc(-1 * clamp(2.5rem, 1.5rem + 4vw, 4.5rem)) calc(-1 * clamp(2.5rem, 2rem + 3vw, 4rem)); }
+}
+/* Photo gets more room; the assistant card sits lower right so the face stays visible */
+@media (min-width: 960px) {
+  .hero--photo .hero__grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr); }
+  .hero--photo .hero-media__photo { width: 64%; }
+  .assist-card { width: 340px; padding: 1.25rem; top: auto; bottom: 6%; transform: none; }
+  .assist-card__hello { margin: .8rem 0 .7rem; }
+  .assist-card__list a { padding: .7rem .9rem; }
+}
+@media (min-width: 960px) {
+  .hero--photo .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .hero--photo .hero-media__photo { width: 66%; }
+  .assist-card { width: 320px; }
+  .assist-card__title { font-size: 1.05rem; }
+  .assist-card__list a { font-size: .95rem; white-space: nowrap; gap: .7rem; }
+}
+@media (min-width: 960px) {
+  .assist-card { width: 330px; }
+  .assist-card__list a { white-space: normal; font-size: .92rem; line-height: 1.3; min-width: 0; }
+}
+.site-nav a { white-space: nowrap; }
+@media (min-width: 1000px) and (max-width: 1199px) { .header-cta { display: none; } }
