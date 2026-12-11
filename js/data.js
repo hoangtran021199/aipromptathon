@@ -85,7 +85,7 @@ NS.slotDB = {
    video   = true if a video consultation is possible
    redirect = if set, no appointment is needed (assistant explains)  */
 NS.reasons = [
-  { id: 'acute',   label: 'Feeling unwell', hint: 'cold, pain, infection…', minutes: 15, doctors: 'all',
+  { id: 'acute',   label: 'Consultation', hint: 'feeling unwell: cold, pain, infection…', minutes: 15, doctors: 'all',
     note: 'If your symptoms are severe or getting worse quickly, please try our symptom check first. In an emergency, call 112.' },
   { id: 'checkup', label: 'Health check-up', hint: 'prevention, blood test', minutes: 30, doctors: ['ls', 'sm'] },
   { id: 'vaccine', label: 'Vaccination', hint: 'flu, travel, tetanus…', minutes: 15, doctors: ['tb', 'sm'],
