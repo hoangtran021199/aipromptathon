@@ -244,6 +244,15 @@ class StopAtMarkers:
 
 
 class Handler(SimpleHTTPRequestHandler):
+    # ---- always fresh files: browsers must re-check every file on each visit ----
+    # Without this, a browser may keep using an old cached CSS/JS file after you
+    # edit the site, so changes seem to "not show up". (Unchanged files are still
+    # answered quickly with "304 Not Modified".)
+    def end_headers(self):
+        if not self.path.startswith("/api/"):
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
     # ---- quiet logging: never print API requests (they relate to chats) ----
     def log_message(self, fmt, *args):
         if not self.path.startswith("/api/"):
