@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DermaTriage AI – Prototyp</title>
+    <script src="https://cdn.jsdelivr.net/npm/livekit-client/dist/livekit-client.umd.min.js"></script>
+    <style>
+        body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 30px auto; padding: 20px; background: #f3f6f9; color: #1e293b; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+        .card { background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+        h2, h3 { margin-top: 0; }
+        button { background: #0284c7; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; }
+        button:disabled { background: #94a3b8; cursor: not-allowed; }
+        button.danger { background: #dc2626; }
+        button.doctor { background: #059669; width: 100%; font-size: 16px; padding: 12px; margin-top: 15px; }
+        #avatarVideo { width: 100%; height: 260px; background: #0f172a; border-radius: 8px; object-fit: cover; }
+        .chat-box { height: 150px; overflow-y: auto; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin: 12px 0; background: #f8fafc; font-size: 14px; }
+        .msg-ai { color: #0369a1; margin-bottom: 8px; }
+        .msg-user { color: #334155; margin-bottom: 8px; text-align: right; }
+        #preview { max-width: 100%; max-height: 200px; margin-top: 12px; border-radius: 8px; display: none; }
+        .result-item { background: #f1f5f9; padding: 10px 12px; border-radius: 6px; margin-top: 8px; display: flex; justify-content: space-between; font-size: 14px; }
+        .alert-box { background: #fef2f2; border-left: 4px solid #dc2626; padding: 12px; margin-top: 12px; border-radius: 6px; font-size: 14px; }
+        .safe-box { background: #f0fdf4; border-left: 4px solid #16a34a; padding: 12px; margin-top: 12px; border-radius: 6px; font-size: 14px; }
+        #handoffModal { display: none; margin-top: 20px; border: 2px solid #059669; }
+        .disclaimer { font-size: 12px; color: #64748b; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="grid">
+        <!-- Linke Spalte: LiveAvatar Triage -->
+        <div class="card">
+            <h3>1. KI-Triage Assistent (LiveAvatar)</h3>
+            <video id="avatarVideo" autoplay playsinline></video>
+            <div style="margin-top: 10px; display: flex; gap: 8px;">
+                <button id="startAvatarBtn" onclick="startAvatar()">Live-Avatar starten</button>
+                <button id="stopAvatarBtn" class="danger" onclick="stopAvatar()" disabled>Sitzung beenden</button>
+            </div>
+            <p id="avatarStatus" style="font-size: 12px; color: #64748b;">Status: Bereit (verbraucht erst nach Klick Credits)</p>
+
+            <div class="chat-box" id="chatBox">
+                <div class="msg-ai"><strong>Triage-KI:</strong> Hallo! Bitte laden Sie rechts ein Foto der Hautstelle hoch. Haben Sie Schmerzen, Juckreiz oder Blutungen bemerkt?</div>
+            </div>
+            <div style="display: flex; gap: 6px;">
+                <input type="text" id="symptomInput" placeholder="Symptome kurz beschreiben..." style="flex:1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px;">
+                <button onclick="addSymptom()">Senden</button>
+            </div>
+        </div>
+
+        <!-- Rechte Spalte: Bild-Analyse -->
+        <div class="card">
+            <h3>2. Hautbild-Analyse (Vision Transformer)</h3>
+            <input type="file" id="imageInput" accept="image/*"><br><br>
+            <button id="analyzeBtn" onclick="uploadImage()" disabled>Bild analysieren</button>
+            <div><img id="preview" alt="Vorschau"></div>
+            <div id="results"></div>
+        </div>
+    </div>
+
+    <!-- Arzt-Übergabe Bereich -->
+    <div class="card" id="handoffModal">
+        <h3>Tele-Dermatologie: Fallübergabe an Facharzt</h3>
+        <p><strong>Status:</strong> <span style="color:#059669;">● Verbunden mit Wartezimmer (Geschätzte Wartezeit: ~2 Min.)</span></p>
+        <div id="doctorSummary" style="background: #f8fafc; padding: 14px; border-radius: 8px; font-size: 14px;"></div>
+    </div>
+
+    <p class="disclaimer"><strong>Hinweis (Uni-Prototyp):</strong> Dieses System dient ausschließlich zu Demonstrationszwecken und ersetzt keine medizinische Diagnose.</p>
+
+    <script>
+        let room = null;
+        let lastAnalysis = null;
+        let symptomsLog = [];
+
+        const imageInput = document.getElementById('imageInput');
+        const preview = document.getElementById('preview');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const resultsDiv = document.getElementById('results');
+        const chatBox = document.getElementById('chatBox');
+
+        imageInput.addEventListener('change', () => {
+            const file = imageInput.files[0];
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = 'block';
+                analyzeBtn.disabled = false;
+                resultsDiv.innerHTML = '';
+            }
+        });
+
+        function addSymptom() {
+            const input = document.getElementById('symptomInput');
+            const text = input.value.trim();
+            if (!text) return;
+            symptomsLog.push(text);
+            chatBox.innerHTML += `<div class="msg-user"><strong>Sie:</strong> ${text}</div>`;
+            chatBox.innerHTML += `<div class="msg-ai"><strong>Triage-KI:</strong> Danke, ich habe Ihre Angabe („${text}“) für die ärztliche Ersteinschätzung notiert.</div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+            input.value = '';
+        }
+
+        async function startAvatar() {
+            const status = document.getElementById('avatarStatus');
+            const startBtn = document.getElementById('startAvatarBtn');
+            const stopBtn = document.getElementById('stopAvatarBtn');
+            startBtn.disabled = true;
+            status.textContent = "Status: Verbinde mit LiveAvatar...";
+
+            try {
+                const res = await fetch('/api/avatar-session', { method: 'POST' });
+                const payload = await res.json();
+                if (!res.ok) throw new Error(payload.detail || "API-Fehler");
+
+                const sessionData = payload.data || payload;
+                room = new LivekitClient.Room();
+                room.on(LivekitClient.RoomEvent.TrackSubscribed, (track) => {
+                    if (track.kind === 'video' || track.kind === 'audio') {
+                        track.attach(document.getElementById('avatarVideo'));
+                    }
+                });
+
+                await room.connect(sessionData.livekit_url, sessionData.livekit_client_token);
+                status.textContent = "Status: Live-Stream aktiv";
+                stopBtn.disabled = false;
+            } catch (err) {
+                status.textContent = "Fehler: " + err.message;
+                startBtn.disabled = false;
+            }
+        }
+
+        async function stopAvatar() {
+            if (room) {
+                await room.disconnect();
+                room = null;
+            }
+            document.getElementById('avatarVideo').srcObject = null;
+            document.getElementById('avatarStatus').textContent = "Status: Sitzung beendet";
+            document.getElementById('startAvatarBtn').disabled = false;
+            document.getElementById('stopAvatarBtn').disabled = true;
+        }
+
+        async function uploadImage() {
+            const file = imageInput.files[0];
+            if (!file) return;
+            analyzeBtn.disabled = true;
+            resultsDiv.innerHTML = '<p>Analysiere Bild...</p>';
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch('/predict', { method: 'POST', body: formData });
+                const data = await response.json();
+                lastAnalysis = data;
+
+                resultsDiv.innerHTML = '<h4>Ergebnis:</h4>';
+                data.predictions.forEach(item => {
+                    resultsDiv.innerHTML += `<div class="result-item"><span>${item.label}</span><strong>${item.confidence} %</strong></div>`;
+                });
+
+                const top = data.predictions[0];
+                if (data.needs_doctor) {
+                    resultsDiv.innerHTML += `<div class="alert-box"><strong>Empfehlung:</strong> Auffälliges Muster oder geringe Modellsicherheit. Eine fachärztliche Abklärung wird empfohlen.</div>`;
+                    chatBox.innerHTML += `<div class="msg-ai"><strong>Triage-KI:</strong> Die Bildanalyse zeigt eine Auffälligkeit (<strong>${top.label}</strong>, ${top.confidence} %). Ich empfehle die direkte Weiterleitung an einen Dermatologen.</div>`;
+                } else {
+                    resultsDiv.innerHTML += `<div class="safe-box"><strong>Empfehlung:</strong> Aktuell unauffälliges Muster. Bei Veränderungen dennoch ärztlich prüfen lassen.</div>`;
+                    chatBox.innerHTML += `<div class="msg-ai"><strong>Triage-KI:</strong> Das Muster wirkt unauffällig (<strong>${top.label}</strong>, ${top.confidence} %). Möchten Sie den Fall trotzdem an einen Arzt übergeben?</div>`;
+                }
+                chatBox.scrollTop = chatBox.scrollHeight;
+                resultsDiv.innerHTML += `<button class="doctor" onclick="transferToDoctor()">Fall an Dermatologen weiterleiten</button>`;
+            } catch (error) {
+                resultsDiv.innerHTML = '<p style="color:red;">Fehler bei der Analyse.</p>';
+            } finally {
+                analyzeBtn.disabled = false;
+            }
+        }
+
+        function transferToDoctor() {
+            const modal = document.getElementById('handoffModal');
+            const summary = document.getElementById('doctorSummary');
+            const top = lastAnalysis.predictions[0];
+            summary.innerHTML = `
+                <p><strong>KI-Ersteinschätzung:</strong> ${top.label} (${top.confidence} %)</p>
+                <p><strong>Anamnese / Symptome:</strong> ${symptomsLog.length ? symptomsLog.join('; ') : 'Keine zusätzlichen Angaben'}</p>
+                <p><strong>Übermittelte Daten:</strong> Dermatoskopie-/Hautbild + Top-3-Wahrscheinlichkeiten wurden für den Facharzt bereitgestellt.</p>
+            `;
+            modal.style.display = 'block';
+            modal.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- SEO basics – site URL: https://hoangtran021199.github.io/aipromptathon/ (if it changes, see README) -->
-  <title>Try the demos – AI booking, chat, symptom check & phone | NeverSick</title>
-  <meta name="description" content="Try four simulated AI tools of a fictional family practice: booking assistant, first-level support chat, symptom check (triage) and AI phone assistant. Everything runs in your browser.">
+  <title>Try the demos – AI booking, chat & symptom check | NeverSick</title>
+  <meta name="description" content="Try simulated AI tools of a fictional family practice: booking assistant, first-level support chat and symptom check (triage), plus a local skin screening demo. Everything runs in your browser.">
   <link rel="canonical" href="https://hoangtran021199.github.io/aipromptathon/demos.html">
   <meta name="theme-color" content="#1F4D3A">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NeverSick">
   <meta property="og:title" content="Interactive AI demos – NeverSick, the doctor's office of the future">
-  <meta property="og:description" content="Try four simulated AI tools of a fictional family practice: booking assistant, first-level support chat, symptom check (triage) and AI phone assistant. Everything runs in your browser.">
+  <meta property="og:description" content="Try simulated AI tools of a fictional family practice: booking assistant, first-level support chat and symptom check (triage), plus a local skin screening demo. Everything runs in your browser.">
   <meta property="og:url" content="https://hoangtran021199.github.io/aipromptathon/demos.html">
   <meta property="og:image" content="https://hoangtran021199.github.io/aipromptathon/assets/og-image.png">
   <meta property="og:locale" content="en_GB">
@@ -29,7 +29,6 @@
   <script src="js/chatbot.js" defer></script>
   <script src="js/triage.js" defer></script>
   <script src="js/live-triage.js" defer></script>
-  <script src="js/phone.js" defer></script>
 
   <!-- Structured data (Schema.org JSON-LD) for search engines and AI assistants -->
   <script type="application/ld+json">
@@ -60,7 +59,7 @@
         "about": {
           "@id": "https://hoangtran021199.github.io/aipromptathon/#practice"
         },
-        "description": "Simulated demos (no real AI, no data sent) of AI booking, first-level support, triage and a phone assistant for a fictional general practice. Student project, HTW Berlin."
+        "description": "Simulated demos (no real AI, no data sent) of AI booking, first-level support and triage for a fictional general practice. Student project, HTW Berlin."
       }
     ]
   }
@@ -163,9 +162,10 @@
           <button class="tabs__tab" role="tab" id="tab-triage" aria-controls="triage" aria-selected="false" type="button" tabindex="-1">
             <svg aria-hidden="true"><use href="#i-clipboard"/></svg> Symptom check
           </button>
-          <button class="tabs__tab" role="tab" id="tab-phone" aria-controls="phone" aria-selected="false" type="button" tabindex="-1">
-            <svg aria-hidden="true"><use href="#i-phone"/></svg> Phone assistant
-          </button>
+          <!-- Last entry: not a tab, a link to the local skin screening demo (DermaTriage AI, see README) -->
+          <a class="tabs__link" href="http://localhost:8000/" target="_blank" rel="noopener" title="Runs only locally – see README">
+            <svg aria-hidden="true"><use href="#i-sparkle"/></svg> Skin screening
+          </a>
         </div>
 
         <!-- ===================== 1. BOOKING ===================== -->
@@ -305,35 +305,6 @@
           </div>
         </section>
 
-        <!-- ===================== 4. PHONE ASSISTANT ===================== -->
-        <section class="tabs__panel" id="phone" role="tabpanel" aria-labelledby="tab-phone" tabindex="-1">
-          <div class="demo-banner"><svg aria-hidden="true"><use href="#i-info"/></svg><p><strong>Demo:</strong> a pre-written sample call shown as a transcript. No audio, no real call.</p></div>
-          <div class="phone" id="phone-demo">
-            <div class="phone__call">
-              <div class="phone__top">
-                <span class="phone__icon"><svg aria-hidden="true"><use href="#i-phone"/></svg></span>
-                <div><div class="phone__who">NeverSick practice line</div><div class="phone__status" aria-live="polite">Incoming call · press play</div></div>
-                <span class="phone__timer" aria-label="Call duration">00:00</span>
-              </div>
-              <div class="wave" aria-hidden="true"></div>
-              <div class="phone__log" role="log" aria-live="polite" aria-label="Call transcript"></div>
-              <div class="phone__controls">
-                <button class="btn btn--ai" type="button" data-phone="play" aria-pressed="false">▶ Play the call</button>
-                <button class="btn btn--dark" type="button" data-phone="full">Show full transcript</button>
-                <button class="btn btn--dark" type="button" data-phone="reset">Reset</button>
-              </div>
-            </div>
-
-            <div class="actions-panel">
-              <h3><svg aria-hidden="true"><use href="#i-sparkle"/></svg> What the AI does in the background</h3>
-              <p class="muted" style="font-size:var(--fs-sm)">Each step lights up as the call goes on.</p>
-              <ol class="actions-list" id="phone-actions"></ol>
-              <p class="muted mt-2" style="font-size:var(--fs-sm)">In a real practice: speech recognition, a language model and text-to-speech work together. Urgent or unclear calls are passed straight to a person.</p>
-              <p style="margin:0"><a href="ai.html#phone">How the AI phone assistant works →</a></p>
-            </div>
-          </div>
-        </section>
-
       </div>
     </section>
   </main>
@@ -365,7 +336,7 @@
             <li><a href="demos.html#booking">Booking assistant</a></li>
             <li><a href="demos.html#chatbot">Support chat</a></li>
             <li><a href="demos.html#triage">Symptom check</a></li>
-            <li><a href="demos.html#phone">Phone assistant</a></li>
+            <li><a href="http://localhost:8000/" title="Runs only locally – see README">Skin screening</a></li>
           </ul>
         </div>
         <div>

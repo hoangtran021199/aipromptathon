@@ -4,7 +4,7 @@ A website for **NeverSick**, a *fictional* general practice (family doctor / GP)
 It shows how AI can support a doctor's office in five areas:
 
 1. **AI-ready website (GEO)**: so AI assistants like ChatGPT, Gemini and Perplexity understand, quote and recommend the practice
-2. **AI phone assistant**
+2. **AI phone assistant** (concept only; the demo was removed)
 3. **AI calendar booking**
 4. **AI first-level support** (FAQ, prescriptions, sick notes, opening hours)
 5. **AI triage** before the patient sees a doctor
@@ -25,7 +25,7 @@ It shows how AI can support a doctor's office in five areas:
 ├── services.html     Services, each with a note on where AI helps
 ├── ai.html           "AI in our practice": the 5 areas (how it works / benefits / limits),
 │                     patient journey and Responsible AI principles
-├── demos.html        The 4 interactive demos (in tabs)
+├── demos.html        3 interactive demos (in tabs) + a link to Skin screening, which runs locally (see below)
 ├── faq.html          FAQ (accordion + FAQPage structured data)
 ├── contact.html      Address, phone, hours, map placeholder, emergency numbers
 ├── privacy.html      Privacy note for this demo site
@@ -46,8 +46,7 @@ It shows how AI can support a doctor's office in five areas:
 │   ├── booking.js    Booking assistant demo
 │   ├── chatbot.js    Support chatbot demo
 │   ├── triage.js     Symptom check demo (scripted, works everywhere)
-│   ├── live-triage.js LIVE AI first assessment (MedGemma via the local server)
-│   └── phone.js      Phone assistant demo
+│   └── live-triage.js LIVE AI first assessment (MedGemma via the local server)
 ├── local-ai/         Only used for the LOCAL live-AI demo (see below)
 │   ├── server.py     Local server: serves the site + forwards chats to Ollama
 │   └── system_prompt.txt  The rules the AI assistant follows
@@ -147,6 +146,39 @@ If the local server isn't running (e.g. on GitHub Pages), the page automatically
 
 ---
 
+## Skin screening demo (local only): DermaTriage AI
+
+The footer menu **Try the demos** has a fifth entry, **Skin screening**. It links to `http://localhost:8000/`,
+so it **only works when the skin screening server runs on your own computer**. On GitHub Pages the link leads nowhere.
+
+The skin screening demo (DermaTriage AI) is a separate project and is **not part of this repository**.
+It uses a Python server (FastAPI) and an image classification model
+([`Anwarkh1/Skin_Cancer-Image_Classification`](https://huggingface.co/Anwarkh1/Skin_Cancer-Image_Classification))
+that runs on your computer.
+
+### Download and install
+
+1. **Get the project folder** `hautkrebs-demo` from the team (it contains `main.py` and `static/index.html`) and save it on your computer.
+2. **Install Python 3.10 or newer** ([python.org](https://www.python.org/downloads/)). Check it with `python --version`.
+3. **Install the packages** in the `hautkrebs-demo` folder (once; PyTorch is large, about 1–2 GB):
+   ```bash
+   pip install fastapi uvicorn python-multipart pillow transformers torch
+   ```
+4. **Start the server** in the `hautkrebs-demo` folder:
+   ```bash
+   uvicorn main:app --port 8000
+   ```
+   The first start downloads the model from Hugging Face (needs internet once), which takes a moment.
+5. Open <http://localhost:8000/> or click **Skin screening** in the footer of the NeverSick site.
+   Stop the server with `Ctrl + C`.
+
+> The optional video avatar in the demo needs your own LiveAvatar API key in `main.py`.
+> **Never commit an API key to this public repository.**
+
+> Like the symptom check, this is a student demo, **not a medical device and not a diagnosis**.
+
+---
+
 ## Publish on GitHub Pages (free)
 
 The site is set up for **`https://hoangtran021199.github.io/aipromptathon/`**. All absolute links
@@ -182,7 +214,6 @@ The code lives in the public repository **<https://github.com/hoangtran021199/ai
 | Doctors, appointment types, booking slots | `js/data.js` → `NS.doctors`, `NS.reasons`, `NS.openingHours` |
 | Support chatbot answers | `js/data.js` → `NS.faq` (question, keywords, answer, follow-up questions) |
 | Triage questions | `js/data.js` → `NS.triage` (the rules are in `js/triage.js`, function `decide()`) |
-| Phone call transcript | `js/data.js` → `NS.phoneScript` and `NS.phoneActions` |
 | FAQ page | `faq.html`: copy an `accordion__item` block. **Also update the `FAQPage` part of the JSON-LD in the `<head>`** so both match |
 | Opening hours | appear in several places: `index.html` (table, fact box, JSON-LD), `contact.html` (table, JSON-LD), `faq.html`, `llms.txt`, and in `js/data.js` (`NS.openingHours` and the FAQ answer) |
 
