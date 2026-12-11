@@ -580,12 +580,13 @@ a:hover { color: var(--primary-dark); }
   scroll-margin-top: 84px; /* stay below the sticky header */
 }
 @media (min-width: 760px) { .tabs__list { grid-template-columns: repeat(4, 1fr); } }
-.tabs__tab {
+.tabs__tab, .tabs__link {
   display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .6rem .8rem;
   border: 0; border-radius: 14px; background: none; font: inherit; font-weight: 700; font-size: .95rem; color: var(--text-muted); cursor: pointer;
 }
-.tabs__tab svg { width: 20px; height: 20px; flex-shrink: 0; }
-.tabs__tab:hover { background: var(--primary-soft); color: var(--text); }
+.tabs__tab svg, .tabs__link svg { width: 20px; height: 20px; flex-shrink: 0; }
+.tabs__link { text-decoration: none; }
+.tabs__tab:hover, .tabs__link:hover { background: var(--primary-soft); color: var(--text); }
 .tabs__tab[aria-selected="true"] { background: var(--secondary); color: #fff; }
 .tabs__panel { scroll-margin-top: 90px; }
 .tabs__panel:focus-visible { outline-offset: 6px; }
