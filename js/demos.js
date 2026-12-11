@@ -85,7 +85,7 @@ NS.Chat = class {
 
   scroll() { this.log.scrollTop = this.log.scrollHeight; }
 
-  reset() { this.run++; this.log.innerHTML = ''; }
+  reset() { this.run++; this.log.innerHTML = ''; if (NS.speech) NS.speech.stop(); }
 
   add(el) { this.log.appendChild(el); this.scroll(); return el; }
 
@@ -103,7 +103,10 @@ NS.Chat = class {
     const msg = document.createElement('div');
     msg.className = 'msg ' + (alert ? 'msg--alert' : 'msg--bot');
     msg.innerHTML = '<span class="msg__who">Nova · AI assistant</span>' + html;
-    return this.add(msg);
+    this.add(msg);
+    if (NS.speech) NS.speech.attach(msg); // read aloud + "Read again" button (js/speech.js)
+    this.scroll();
+    return msg;
   }
 
   /* Show a message from the user (always plain text) */

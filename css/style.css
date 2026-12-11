@@ -749,6 +749,23 @@ a:hover { color: var(--primary-dark); }
 .actions-list li.is-flag::before { background: var(--warning); border-color: var(--warning); }
 .actions-list strong { display: block; font-size: .85rem; }
 
+/* ---------- 32b. Read aloud (js/speech.js) -------------------------- */
+.chat__head .speech-toggle {
+  margin-left: auto; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-pill);
+  padding: .4rem .8rem; font: inherit; font-size: .85rem; font-weight: 600; color: var(--text-muted); cursor: pointer; min-height: 36px; white-space: nowrap;
+}
+.chat__head .speech-toggle:hover { color: var(--primary); border-color: var(--primary); }
+.chat__head .speech-toggle[aria-pressed="true"] { color: var(--primary); }
+.chat__head .speech-toggle + .chat__reset { margin-left: .4rem; }
+.msg__speak {
+  display: inline-flex; align-items: center; gap: .3rem; margin-top: .45rem; padding: .15rem .55rem; min-height: 28px;
+  border: 1px solid currentColor; border-radius: var(--radius-pill); background: transparent;
+  font: inherit; font-size: .78rem; font-weight: 600; color: var(--primary); cursor: pointer; opacity: .8;
+}
+.msg__speak:hover { opacity: 1; background: var(--surface); }
+.msg--alert .msg__speak { color: var(--danger); }
+@media (max-width: 480px) { .chat__head .speech-toggle { padding-inline: .55rem; font-size: .78rem; } }
+
 /* ---------- 33a. Booking form (insurance → doctor → topic → date) --- */
 .booking { display: grid; gap: 1rem; }
 .booking__form { display: grid; gap: 1rem; }

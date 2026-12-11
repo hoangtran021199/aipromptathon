@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
   <script src="js/data.js" defer></script>
+  <script src="js/speech.js" defer></script>
   <script src="js/demos.js" defer></script>
   <script src="js/booking.js" defer></script>
   <script src="js/chatbot.js" defer></script>
@@ -226,6 +227,7 @@
                 <div class="chat__head">
                   <span class="chat__avatar"><svg aria-hidden="true"><use href="#i-bot"/></svg></span>
                   <div><div class="chat__title">Nova · Support assistant</div><div class="chat__sub">AI assistant (simulated)</div></div>
+                  <button class="speech-toggle" type="button" aria-pressed="true" hidden>Sound on</button>
                   <button class="chat__reset" type="button">Restart</button>
                 </div>
                 <div class="chat__log" role="log" aria-live="polite" aria-label="Support conversation"></div>
@@ -277,6 +279,7 @@
                       <div class="chat__title">Nova · AI first assessment <span class="badge badge--ai">Live AI</span></div>
                       <div class="chat__sub">MedGemma, running locally on this laptop · <span class="live-status" data-state="loading" aria-live="polite">Starting…</span></div>
                     </div>
+                    <button class="speech-toggle" type="button" aria-pressed="true" hidden>Sound on</button>
                     <button class="chat__reset" type="button" data-live="restart">Restart</button>
                   </div>
                   <div class="chat__log" role="log" aria-live="polite" aria-label="First assessment conversation"></div>
@@ -340,6 +343,7 @@
                 <button class="btn btn--ai" type="button" data-phone="play" aria-pressed="false">▶ Play the call</button>
                 <button class="btn btn--dark" type="button" data-phone="full">Show full transcript</button>
                 <button class="btn btn--dark" type="button" data-phone="reset">Reset</button>
+                <button class="btn btn--dark speech-toggle" type="button" aria-pressed="true" hidden>Sound on</button>
               </div>
             </div>
 

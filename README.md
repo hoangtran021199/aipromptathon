@@ -139,6 +139,15 @@ If the local server isn't running (e.g. on GitHub Pages), the page automatically
 | Streaming + progress indicator + Stop button | Answers take 20–45 s on a CPU. Text appears word by word, a timer explains the wait, and the user can stop. |
 | No logging | The server never prints or saves chat content. Ollama runs locally; the chat exists only in the open browser tab. |
 
+### Read aloud (text-to-speech)
+
+The support chat, the live AI chat and the phone demo read their answers aloud automatically ([js/speech.js](js/speech.js)). Every answer gets a 🔊 **Read again** button, and **Sound on / off** in the chat header mutes it (remembered in the browser). In the phone demo, Nova and the caller speak with two different voices.
+
+- It uses the browser's built-in speech (Web Speech API), so no extra AI model or server is needed, and it also works on GitHub Pages.
+- **Privacy:** only voices that run **offline on the computer** are used. Online voices (Chrome's "Google …", Edge's "… Online (Natural)") would send the text to a cloud service, so they're skipped on purpose.
+- Browsers only allow speech after the first click on the page, so the very first greeting may stay silent.
+- **English voice:** the site is in English. If Windows only has German voices, English is read with a German accent. To add one: *Settings → Time & language → Speech → Manage voices → Add voices → English (United States)*, then restart the browser.
+
 ### Limits (honest list for the presentation)
 
 - A 4B model can still make mistakes. It sometimes re-asks something the patient already said, or asks an unfitting question (e.g. pregnancy for an elderly patient).
