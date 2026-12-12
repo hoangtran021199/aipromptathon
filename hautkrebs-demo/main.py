@@ -11,8 +11,8 @@ from transformers import pipeline
 app = FastAPI()
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
-LIVEAVATAR_API_KEY = "f6ab4a25-8773-414d-a648-b9edfda88842"
-LIVEAVATAR_AVATAR_ID = "07faa1c4-b7e1-4d26-a38a-337364dee160"
+LIVEAVATAR_API_KEY = "4knKQVrCBAeaoNBsH33YSaI8SVQIDtPvnk_e2IqCq0Y"
+LIVEAVATAR_AVATAR_ID = "0f563214-1cb5-4dc0-a2f9-43f44e5e6b57"
 
 COMMON_HEADERS = {
     "User-Agent": (
