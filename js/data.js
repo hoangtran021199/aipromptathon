@@ -28,6 +28,56 @@ NS.doctors = [
   { id: 'tb', name: 'Dr. Tomás Brenner',   focus: 'Vaccinations & travel', days: [1, 2, 3, 5] }
 ];
 
+/* ---------- Days the practice is closed --------------------------------
+   Berlin public holidays plus Christmas Eve and New Year's Eve.
+   Format "MM-DD", repeats every year. Holidays that move each year
+   (Easter, Pentecost …) would need to be added per year.              */
+NS.holidays = ['01-01', '03-08', '05-01', '10-03', '12-24', '12-25', '12-26', '12-31'];
+
+/* ---------- Insurance types (asked by the booking assistant) ---------
+   sees = which slot types this patient can book (see NS.slotDB below)  */
+NS.insurance = [
+  { id: 'gkv', label: 'Statutory insurance', sub: 'gesetzlich versichert (GKV)', sees: ['free'] },
+  { id: 'pkv', label: 'Private insurance', sub: 'privat versichert (PKV) or self-paying', sees: ['free', 'private'] }
+];
+
+/* ---------- "Database" of appointment slots (hardcoded) -------------
+   A real practice would load this from its scheduling software.
+   Here it is a WEEKLY TEMPLATE: the same pattern repeats every week,
+   so the demo always shows dates in the near future.
+
+   NS.slotDB[doctorId][weekday] = lists of start times:
+     free    = bookable by everyone
+     private = reserved for privately insured / self-paying patients
+     busy    = already booked (shown crossed out)
+   Weekday: 1 = Monday … 5 = Friday. Times must lie within opening hours.
+   To change availability, just move times between the lists.           */
+NS.slotDB = {
+  ls: { // Dr. Lena Sommerfeld – Mon, Tue, Thu, Fri
+    1: { free: ['11:30', '16:00'],          private: ['08:30', '10:00', '14:30'], busy: ['08:00', '09:00', '09:30', '10:30', '11:00', '15:00', '17:00'] },
+    2: { free: ['09:30'],                   private: ['08:00', '11:00', '15:30'], busy: ['08:30', '09:00', '10:00', '10:30', '14:00', '16:00', '17:00'] },
+    4: { free: ['13:30', '18:00'],          private: ['08:30', '10:30', '16:30'], busy: ['08:00', '09:00', '09:30', '11:00', '14:00', '15:00', '17:00'] },
+    5: { free: ['12:30'],                   private: ['08:00', '10:00'],          busy: ['08:30', '09:00', '09:30', '11:00', '11:30', '13:00'] }
+  },
+  ah: { // Dr. Amir Haddad – Mon, Wed, Thu
+    1: { free: ['14:00'],                   private: ['08:00', '09:30', '16:30'], busy: ['08:30', '09:00', '10:00', '11:00', '15:00', '15:30'] },
+    3: { free: ['11:30'],                   private: ['08:30', '10:00'],          busy: ['08:00', '09:00', '09:30', '10:30', '11:00', '12:00'] },
+    4: { free: ['17:30'],                   private: ['09:00', '11:00', '15:00'], busy: ['08:00', '08:30', '10:00', '10:30', '14:00', '16:00', '18:00'] }
+  },
+  sm: { // Dr. Sofia Marquardt – Tue, Wed, Thu, Fri
+    2: { free: ['10:30', '16:30'],          private: ['08:30', '14:00'],          busy: ['08:00', '09:00', '09:30', '11:00', '15:00', '17:00'] },
+    3: { free: ['09:00'],                   private: ['08:00', '11:30'],          busy: ['08:30', '10:00', '10:30', '11:00', '12:00'] },
+    4: { free: ['15:30'],                   private: ['08:00', '10:00', '17:00'], busy: ['09:00', '09:30', '11:00', '14:00', '14:30', '16:00'] },
+    5: { free: ['11:00'],                   private: ['08:30', '12:30'],          busy: ['08:00', '09:00', '09:30', '10:00', '13:00'] }
+  },
+  tb: { // Dr. Tomás Brenner – Mon, Tue, Wed, Fri
+    1: { free: ['15:30'],                   private: ['08:00', '10:30', '17:00'], busy: ['08:30', '09:00', '09:30', '11:00', '14:00', '16:00'] },
+    2: { free: ['12:00', '17:30'],          private: ['09:00', '14:30'],          busy: ['08:00', '08:30', '10:00', '11:00', '15:00', '16:00'] },
+    3: { free: ['10:30'],                   private: ['08:00', '12:00'],          busy: ['08:30', '09:00', '09:30', '11:00'] },
+    5: { free: ['09:30'],                   private: ['08:00', '11:30'],          busy: ['08:30', '10:00', '10:30', '12:00', '13:00'] }
+  }
+};
+
 /* ---------- Appointment reasons for the booking assistant ----------
    minutes = length of the appointment
    doctors = which doctors offer it ('all' = everyone)
@@ -35,7 +85,7 @@ NS.doctors = [
    video   = true if a video consultation is possible
    redirect = if set, no appointment is needed (assistant explains)  */
 NS.reasons = [
-  { id: 'acute',   label: 'Feeling unwell', hint: 'cold, pain, infection…', minutes: 15, doctors: 'all',
+  { id: 'acute',   label: 'Consultation', hint: 'feeling unwell: cold, pain, infection…', minutes: 15, doctors: 'all',
     note: 'If your symptoms are severe or getting worse quickly, please try our symptom check first. In an emergency, call 112.' },
   { id: 'checkup', label: 'Health check-up', hint: 'prevention, blood test', minutes: 30, doctors: ['ls', 'sm'] },
   { id: 'vaccine', label: 'Vaccination', hint: 'flu, travel, tetanus…', minutes: 15, doctors: ['tb', 'sm'],

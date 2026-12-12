@@ -102,14 +102,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const t = text.toLowerCase();
     if (!NS.emergencyWords.some((w) => t.includes(w))) return;
     const crisis = ['suicide', 'kill myself', 'harm myself', 'overdose'].some((w) => t.includes(w));
-    addBubble('msg--alert',
+    const alertEl = addBubble('msg--alert',
       '<p><strong>This could be an emergency. Please call <a href="tel:112">112</a> now.</strong> Don\'t wait for the assessment.</p>' +
       (crisis ? '<p>Thoughts of harming yourself? TelefonSeelsorge: <a href="tel:08001110111">0800 111 0 111</a> (free, 24/7).</p>' : ''));
+    if (NS.speech) NS.speech.attach(alertEl);
   }
 
   /* ---------- Sending a message and streaming the answer ------------ */
   async function send(text) {
     const myRun = run;
+    if (NS.speech) NS.speech.stop();
     messages.push({ role: 'user', content: text });
     addBubble('msg--user', '<span class="visually-hidden">You: </span>' + NS.escape(text));
     emergencyCheck(text);
@@ -136,12 +138,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let answer = '';
     let bubble = null;
-    let pending = false;
+    let frame = 0;           // id of the pending redraw (0 = none)
     const render = () => {   // redraw at most once per frame while streaming
-      if (pending) return;
-      pending = true;
-      requestAnimationFrame(() => { pending = false; bubble.innerHTML = '<span class="msg__who">Nova · AI (MedGemma, local)</span>' + format(answer); scrollDown(); });
+      if (frame) return;
+      frame = requestAnimationFrame(() => { frame = 0; bubble.innerHTML = '<span class="msg__who">Nova · AI (MedGemma, local)</span>' + format(answer); scrollDown(); });
     };
+    const finishRender = () => { if (frame) { cancelAnimationFrame(frame); frame = 0; } }; // no late redraw after the answer is complete
 
     try {
       const res = await fetch('/api/local-ai/chat', {
@@ -186,8 +188,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (myRun === run) {
         messages.push({ role: 'assistant', content: answer });
         addActions(answer);
+        // final redraw, then read the answer aloud (the doctor's summary box is skipped)
+        finishRender();
+        bubble.innerHTML = '<span class="msg__who">Nova · AI (MedGemma, local)</span>' + format(answer);
+        if (NS.speech) NS.speech.attach(bubble, { skip: '.result__summary' });
       }
     } catch (err) {
+      finishRender();
+      if (bubble && answer) bubble.innerHTML = '<span class="msg__who">Nova · AI (MedGemma, local)</span>' + format(answer);
       const stopped = controller.signal.aborted && controller.signal.reason !== 'timeout';
       if (myRun !== run) {
         // the chat was restarted meanwhile: forget this answer
@@ -245,10 +253,13 @@ document.addEventListener('DOMContentLoaded', () => {
     run++;
     messages = [];
     log.innerHTML = '';
-    addBubble('msg--bot',
+    if (NS.speech) NS.speech.stop();
+    const hello = addBubble('msg--bot',
       '<span class="msg__who">Nova · AI (MedGemma, local)</span>' +
       '<p>Hi, I\'m Nova, NeverSick\'s AI assistant for a first assessment. I\'ll ask a few short questions and then tell you how urgently you should get care. <strong>I don\'t give diagnoses.</strong></p>' +
       '<p>What symptoms do you have?</p>');
+    // Read the greeting aloud (browsers only allow speech after the first click on the page)
+    if (NS.speech) NS.speech.attach(hello);
   }
 
   /* ---------- Switching between live AI and the scripted demo ------- */

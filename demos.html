@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
   <script src="js/data.js" defer></script>
+  <script src="js/speech.js" defer></script>
   <script src="js/demos.js" defer></script>
   <script src="js/booking.js" defer></script>
   <script src="js/chatbot.js" defer></script>
@@ -173,26 +174,45 @@
           <div class="demo">
             <div>
               <div class="demo-banner"><svg aria-hidden="true"><use href="#i-info"/></svg><p><strong>Demo:</strong> example doctors and times. No real appointment is booked.</p></div>
-              <div class="chat" id="booking-chat">
-                <div class="chat__head">
-                  <span class="chat__avatar"><svg aria-hidden="true"><use href="#i-bot"/></svg></span>
-                  <div><div class="chat__title">Nova · Booking assistant</div><div class="chat__sub">AI assistant (simulated)</div></div>
-                  <button class="chat__reset" type="button">Restart</button>
-                </div>
-                <div class="chat__log" role="log" aria-live="polite" aria-label="Booking conversation"></div>
+              <!-- Booking form: insurance → doctor → topic → calendar → confirm (js/booking.js).
+                   The options are filled in from js/data.js. Nothing is sent anywhere. -->
+              <div class="booking" id="booking-app">
+                <form class="booking__form" action="#" autocomplete="off">
+                  <fieldset class="bk-step">
+                    <legend><span class="bk-step__num" aria-hidden="true">1</span> How are you insured?</legend>
+                    <div class="bk-options bk-options--2" data-options="insurance"></div>
+                  </fieldset>
+                  <fieldset class="bk-step">
+                    <legend><span class="bk-step__num" aria-hidden="true">2</span> Choose a doctor</legend>
+                    <div class="bk-options" data-options="doctor"></div>
+                  </fieldset>
+                  <fieldset class="bk-step">
+                    <legend><span class="bk-step__num" aria-hidden="true">3</span> What is the appointment for?</legend>
+                    <div class="bk-options" data-options="reason"></div>
+                  </fieldset>
+                </form>
+
+                <section class="bk-step bk-calendar" aria-labelledby="bk-cal-title">
+                  <h3 id="bk-cal-title"><span class="bk-step__num" aria-hidden="true">4</span> Pick a date and time</h3>
+                  <div data-calendar aria-live="polite"></div>
+                </section>
+
+                <!-- Appears after a time is picked: summary, confirm, then the confirmation -->
+                <section class="bk-step bk-summary" data-summary hidden aria-live="polite"></section>
               </div>
             </div>
             <aside class="demo__side">
               <h2>What you're seeing</h2>
-              <p>The assistant guides you through booking in a short chat: <strong>reason → doctor → time</strong>. It knows how long each type of appointment takes and which doctor offers it.</p>
+              <p>A simple booking form: <strong>insurance → doctor → topic → date</strong>. The calendar updates as soon as you change a choice, and it knows how long each type of appointment takes and which doctor offers it.</p>
+              <p>The calendar reads a small, hardcoded slot database. Depending on whether you're <strong>statutory (GKV)</strong> or <strong>privately (PKV)</strong> insured, you can book fewer or more slots. Try both and compare.</p>
               <ul class="check-list">
-                <li><svg aria-hidden="true"><use href="#i-sparkle"/></svg><span>Picks the right appointment length automatically</span></li>
-                <li><svg aria-hidden="true"><use href="#i-sparkle"/></svg><span>Only shows times that are actually free</span></li>
+                <li><svg aria-hidden="true"><use href="#i-sparkle"/></svg><span>Only shows topics the chosen doctor offers</span></li>
+                <li><svg aria-hidden="true"><use href="#i-sparkle"/></svg><span>Only lets you book times that are actually free</span></li>
                 <li><svg aria-hidden="true"><use href="#i-sparkle"/></svg><span>Knows when no appointment is needed (repeat prescriptions)</span></li>
                 <li><svg aria-hidden="true"><use href="#i-sparkle"/></svg><span>Creates a calendar file you can add to your calendar</span></li>
               </ul>
               <h2>In a real practice</h2>
-              <p>The assistant would connect to the practice software, understand free text ("my back hurts since Monday") and send reminders by text message.</p>
+              <p>The form would read and write the practice's real scheduling system and send reminders by text message. AI could suggest the right topic and appointment length from a short description.</p>
               <p><a href="ai.html#booking">How AI booking works →</a></p>
             </aside>
           </div>
@@ -207,6 +227,7 @@
                 <div class="chat__head">
                   <span class="chat__avatar"><svg aria-hidden="true"><use href="#i-bot"/></svg></span>
                   <div><div class="chat__title">Nova · Support assistant</div><div class="chat__sub">AI assistant (simulated)</div></div>
+                  <button class="speech-toggle" type="button" aria-pressed="true" hidden>Sound on</button>
                   <button class="chat__reset" type="button">Restart</button>
                 </div>
                 <div class="chat__log" role="log" aria-live="polite" aria-label="Support conversation"></div>
@@ -258,6 +279,7 @@
                       <div class="chat__title">Nova · AI first assessment <span class="badge badge--ai">Live AI</span></div>
                       <div class="chat__sub">MedGemma, running locally on this laptop · <span class="live-status" data-state="loading" aria-live="polite">Starting…</span></div>
                     </div>
+                    <button class="speech-toggle" type="button" aria-pressed="true" hidden>Sound on</button>
                     <button class="chat__reset" type="button" data-live="restart">Restart</button>
                   </div>
                   <div class="chat__log" role="log" aria-live="polite" aria-label="First assessment conversation"></div>

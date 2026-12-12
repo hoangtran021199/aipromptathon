@@ -138,6 +138,15 @@ If the local server isn't running (e.g. on GitHub Pages), the page automatically
 | Streaming + progress indicator + Stop button | Answers take 20–45 s on a CPU. Text appears word by word, a timer explains the wait, and the user can stop. |
 | No logging | The server never prints or saves chat content. Ollama runs locally; the chat exists only in the open browser tab. |
 
+### Read aloud (text-to-speech)
+
+The support chat, the live AI chat and the phone demo read their answers aloud automatically ([js/speech.js](js/speech.js)). Every answer gets a 🔊 **Read again** button, and **Sound on / off** in the chat header mutes it (remembered in the browser). In the phone demo, Nova and the caller speak with two different voices.
+
+- It uses the browser's built-in speech (Web Speech API), so no extra AI model or server is needed, and it also works on GitHub Pages.
+- **Privacy:** only voices that run **offline on the computer** are used. Online voices (Chrome's "Google …", Edge's "… Online (Natural)") would send the text to a cloud service, so they're skipped on purpose.
+- Browsers only allow speech after the first click on the page, so the very first greeting may stay silent.
+- **English voice:** the site is in English. If Windows only has German voices, English is read with a German accent. To add one: *Settings → Time & language → Speech → Manage voices → Add voices → English (United States)*, then restart the browser.
+
 ### Limits (honest list for the presentation)
 
 - A 4B model can still make mistakes. It sometimes re-asks something the patient already said, or asks an unfitting question (e.g. pregnancy for an elderly patient).
@@ -211,7 +220,8 @@ The code lives in the public repository **<https://github.com/hoangtran021199/ai
 |---|---|
 | Colours, fonts, corner radius | `css/style.css`, block **1. Design tokens** at the top |
 | Texts on a page | directly in the `.html` file (sections are marked with comments) |
-| Doctors, appointment types, booking slots | `js/data.js` → `NS.doctors`, `NS.reasons`, `NS.openingHours` |
+| Doctors, appointment types | `js/data.js` → `NS.doctors`, `NS.reasons`, `NS.openingHours` |
+| Free / private-only / booked slots (the hardcoded "database") | `js/data.js` → `NS.slotDB` (a weekly template per doctor), `NS.insurance` (which slot types GKV / PKV patients can book), `NS.holidays` (closed days) |
 | Support chatbot answers | `js/data.js` → `NS.faq` (question, keywords, answer, follow-up questions) |
 | Triage questions | `js/data.js` → `NS.triage` (the rules are in `js/triage.js`, function `decide()`) |
 | FAQ page | `faq.html`: copy an `accordion__item` block. **Also update the `FAQPage` part of the JSON-LD in the `<head>`** so both match |
@@ -267,6 +277,7 @@ GEO (Generative Engine Optimization) means making content easy for AI assistants
 | Initials instead of team photos | Fictional people should not have realistic faces |
 | CSS map instead of Google Maps | An embedded map would set cookies and send data to Google |
 | Demo content in one file (`data.js`) | Texts can be changed without touching the logic |
-| Booking slots are generated from opening hours | Dates are always in the near future and the same on every visit (predictable when presenting) |
+| Booking slots come from a hardcoded weekly template (`NS.slotDB`) | Stands in for a database: dates are always in the near future and the same on every visit (predictable when presenting). Public holidays are skipped. |
+| Statutory vs. private patients see different slots | Shows a real issue in German practices: many keep extra slots for private patients. The week view makes the difference visible (locked slots + "private patients would see N") and says it's example data. |
 | Chatbot = keyword matching, honestly labelled | No API keys or costs; the page explains how a real system would work |
 | FAQ visible in HTML, collapsed by JS | Works without JavaScript and is readable for crawlers |

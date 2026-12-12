@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
     icon.classList.toggle('is-live', on);
     clearInterval(clock);
     if (on) clock = setInterval(() => { seconds++; timerEl.textContent = fmt(seconds); }, 1000);
-    if (!on) speak(null);
+    if (!on) { speak(null); if (NS.speech) NS.speech.stop(); } // pause / reset / end: stop the voice too
   }
 
   function finish() {
@@ -87,9 +87,14 @@ document.addEventListener('DOMContentLoaded', () => {
       speak(line.who);
       addLine(line);
       index++;
-      // reading time depends on the length of the line
-      await NS.wait(Math.max(1600, line.text.length * 42));
+      // Sound on: really speak the line (agent and caller get different voices, see js/speech.js).
+      // Sound off (or no voice available): wait a reading time based on the length of the line.
+      const spoken = NS.speech && NS.speech.isOn()
+        ? await NS.speech.say(line.text, { variant: line.who === 'agent' ? 0 : 1 })
+        : false;
       if (myRun !== run || !playing) return; // paused or reset
+      if (!spoken) await NS.wait(Math.max(1600, line.text.length * 42));
+      if (myRun !== run || !playing) return;
       speak(null);
       await NS.wait(450);
       if (myRun !== run || !playing) return;

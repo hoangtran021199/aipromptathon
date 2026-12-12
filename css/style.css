@@ -750,6 +750,121 @@ a:hover { color: var(--primary-dark); }
 .actions-list li.is-flag::before { background: var(--warning); border-color: var(--warning); }
 .actions-list strong { display: block; font-size: .85rem; }
 
+/* ---------- 32b. Read aloud (js/speech.js) -------------------------- */
+.chat__head .speech-toggle {
+  margin-left: auto; border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-pill);
+  padding: .4rem .8rem; font: inherit; font-size: .85rem; font-weight: 600; color: var(--text-muted); cursor: pointer; min-height: 36px; white-space: nowrap;
+}
+.chat__head .speech-toggle:hover { color: var(--primary); border-color: var(--primary); }
+.chat__head .speech-toggle[aria-pressed="true"] { color: var(--primary); }
+.chat__head .speech-toggle + .chat__reset { margin-left: .4rem; }
+.msg__speak {
+  display: inline-flex; align-items: center; gap: .3rem; margin-top: .45rem; padding: .15rem .55rem; min-height: 28px;
+  border: 1px solid currentColor; border-radius: var(--radius-pill); background: transparent;
+  font: inherit; font-size: .78rem; font-weight: 600; color: var(--primary); cursor: pointer; opacity: .8;
+}
+.msg__speak:hover { opacity: 1; background: var(--surface); }
+.msg--alert .msg__speak { color: var(--danger); }
+@media (max-width: 480px) { .chat__head .speech-toggle { padding-inline: .55rem; font-size: .78rem; } }
+
+/* ---------- 33a. Booking form (insurance → doctor → topic → date) --- */
+.booking { display: grid; gap: 1rem; }
+.booking__form { display: grid; gap: 1rem; }
+.bk-step {
+  margin: 0; min-width: 0; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1rem 1.1rem 1.1rem; box-shadow: var(--shadow);
+}
+.bk-step legend, .bk-step h3 {
+  display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.05rem; margin: 0 0 .75rem; padding: 0;
+}
+.bk-step legend { float: left; width: 100%; }           /* keeps the legend inside the card */
+.bk-step legend + * { clear: both; }
+.bk-step__num {
+  display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; flex-shrink: 0;
+  background: var(--primary); color: #fff; font-size: .85rem; font-weight: 800;
+}
+
+/* Option cards: real radio buttons, styled as clickable cards */
+.bk-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .5rem; }
+.bk-options--2 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.bk-opt { position: relative; display: block; cursor: pointer; }
+.bk-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bk-opt__body {
+  display: flex; flex-direction: column; gap: .1rem; height: 100%; padding: .65rem .85rem .65rem 2.3rem;
+  border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); transition: border-color .15s, background .15s;
+  position: relative;
+}
+.bk-opt__body::before { /* the radio circle */
+  content: ""; position: absolute; left: .8rem; top: .85rem; width: 1rem; height: 1rem; border-radius: 50%;
+  border: 2px solid var(--border); background: var(--surface);
+}
+.bk-opt__body strong { font-size: .95rem; }
+.bk-opt__body small { font-size: .8rem; color: var(--text-muted); }
+.bk-opt:hover .bk-opt__body { border-color: var(--primary); }
+.bk-opt input:checked + .bk-opt__body { border-color: var(--primary); background: var(--primary-soft); }
+.bk-opt input:checked + .bk-opt__body::before { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px var(--surface); }
+.bk-opt input:focus-visible + .bk-opt__body { outline: 3px solid var(--secondary); outline-offset: 2px; }
+.bk-opt.is-unavailable { cursor: not-allowed; }
+.bk-opt.is-unavailable .bk-opt__body { opacity: .45; border-style: dashed; }
+.bk-opt input:disabled:checked + .bk-opt__body { opacity: .8; } /* after confirming */
+
+.bk-hint { font-size: var(--fs-sm); color: var(--text-muted); margin: 0; }
+.bk-hint--note { margin-bottom: .75rem; padding: .6rem .8rem; background: var(--accent-light); color: #78350F; border-radius: var(--radius-sm); }
+
+/* Summary + confirmation */
+.bk-summary__list { display: grid; grid-template-columns: auto 1fr; gap: .35rem 1rem; margin: 0 0 1rem; }
+.bk-summary__list dt { color: var(--text-muted); }
+.bk-summary__list dd { margin: 0; font-weight: 600; }
+.bk-mode { border: 0; margin: 0 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.bk-mode legend { font-weight: 600; margin-bottom: .35rem; float: none; width: auto; }
+.bk-mode label { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; }
+.bk-mode input { accent-color: var(--primary); width: 1.1rem; height: 1.1rem; }
+.bk-summary .btn-row { margin-top: 1rem; }
+.bk-summary .confirm-card { margin-bottom: .25rem; }
+
+/* ---------- 33b. Booking: week view of the slot "database" ---------- */
+.slot-week {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem;
+}
+.bk-calendar .slot-week { border: 0; padding: 0; }
+.slot-week__head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .4rem; }
+.slot-week__head strong { font-size: .95rem; }
+.slot-week__nav {
+  width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--surface);
+  color: var(--primary); font-size: 1.3rem; line-height: 1; cursor: pointer; flex-shrink: 0;
+}
+.slot-week__nav:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+.slot-week__nav:disabled { opacity: .35; cursor: default; }
+.slot-week__summary { font-size: var(--fs-sm); margin: 0 0 .7rem; color: var(--text-muted); }
+/* One row per day: day name on the left, times flow side by side */
+.slot-week__days { display: grid; gap: .4rem; }
+.slot-day { display: grid; grid-template-columns: 4.8rem 1fr; gap: .5rem; align-items: start; background: var(--bg); border-radius: var(--radius-sm); padding: .45rem .5rem; min-width: 0; }
+.slot-day h4 { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); margin: .55rem 0 0; }
+.slot-day ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+.slot-day__none { font-size: .8rem; color: var(--text-muted); margin: .45rem 0; }
+@media (max-width: 420px) { .slot-day { grid-template-columns: 1fr; } .slot-day h4 { margin: 0; } }
+
+/* One time slot: free (button) · private (button, PKV only) · locked · booked */
+.slot {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .05rem; min-width: 3.9rem;
+  min-height: 36px; padding: .25rem .4rem; border-radius: 8px; font: inherit; font-size: .85rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; border: 1.5px solid transparent; line-height: 1.15;
+}
+.slot small { font-size: .68rem; font-weight: 500; opacity: .85; }
+.slot--free { background: var(--surface); border-color: var(--primary); color: var(--primary); cursor: pointer; }
+.slot--private { background: var(--accent-light); border-color: #D97706; color: #78350F; cursor: pointer; }
+.slot--free:hover:not(:disabled), .slot--private:hover:not(:disabled) { background: var(--primary); border-color: var(--primary); color: #fff; }
+.slot.is-chosen { background: var(--primary); border-color: var(--primary); color: #fff; opacity: 1; }
+.slot:disabled:not(.is-chosen) { opacity: .45; cursor: default; }
+.slot--locked { flex-direction: row; gap: .25rem; background: var(--accent-light); color: #92400E; border-style: dashed; border-color: #F59E0B; font-weight: 600; }
+.slot--locked small { display: none; }
+.slot--busy { background: transparent; color: var(--text-muted); font-weight: 500; opacity: .7; }
+
+.slot-week__legend { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: .8rem 0 0; padding: 0; font-size: .8rem; color: var(--text-muted); }
+.slot-week__legend li { display: flex; align-items: center; gap: .35rem; }
+.slot-week__legend .slot { width: auto; min-height: 24px; padding: .1rem .4rem; font-size: .72rem; cursor: default; }
+.slot-week__note { font-size: .78rem; color: var(--text-muted); margin: .6rem 0 0; }
+
 /* ---------- 33. Live AI first assessment (MedGemma via Ollama) ------ */
 /* Note shown instead of the live AI (e.g. on GitHub Pages) */
 .live-note {
