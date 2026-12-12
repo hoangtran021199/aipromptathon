@@ -59,7 +59,7 @@ NS.initTabs = function () {
     select(link.dataset.openTab, { focusPanel: true });
   });
 
-  // Open the tab from the address (#booking, #chatbot, #triage, #phone)
+  // Open the tab from the address (#booking, #chatbot, #triage, #skin)
   const fromHash = () => {
     const id = location.hash.slice(1);
     if (panels.some((p) => p.id === id)) { select(id, { updateHash: false }); return true; }

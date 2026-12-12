@@ -28,7 +28,7 @@
 ## How the practice uses AI
 
 1. AI-ready website (Generative Engine Optimisation, GEO): structured data, a quotable fact box, this llms.txt file.
-2. AI phone assistant: answers every call immediately and handles bookings and prescription requests. It always says it is an AI.
+2. AI skin screening: patients upload a photo of a mole or skin spot, and an image model estimates how soon a doctor should look at it. It never gives a diagnosis; suspicious or unclear results always go to a doctor.
 3. AI calendar booking: a chat assistant that picks the right appointment type, doctor and time.
 4. AI first-level support: answers common questions (opening hours, prescriptions, sick notes) from an approved FAQ.
 5. AI triage: guided questions that sort requests by urgency (emergency → 112, urgent → same day / 116 117, regular). It never diagnoses.
@@ -41,7 +41,7 @@ Principles: humans make all medical decisions, AI is always labelled as AI (EU A
 - [About us](https://hoangtran021199.github.io/aipromptathon/about.html): team and referral network
 - [Services](https://hoangtran021199.github.io/aipromptathon/services.html): all services
 - [AI in our practice](https://hoangtran021199.github.io/aipromptathon/ai.html): the five AI areas, with benefits and limits
-- [Demos](https://hoangtran021199.github.io/aipromptathon/demos.html): simulated booking assistant, support chat, symptom check and phone assistant (run in the browser, no data sent)
+- [Demos](https://hoangtran021199.github.io/aipromptathon/demos.html): simulated booking assistant, support chat and symptom check (run in the browser, no data sent), plus an AI skin screening that runs on a local computer
 - [FAQ](https://hoangtran021199.github.io/aipromptathon/faq.html): common questions
 - [Contact](https://hoangtran021199.github.io/aipromptathon/contact.html): address, phone, opening hours, emergency numbers
 - [Privacy note](https://hoangtran021199.github.io/aipromptathon/privacy.html): no cookies, no tracking

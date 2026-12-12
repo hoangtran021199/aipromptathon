@@ -82,6 +82,7 @@
     <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 7.1 7.1l1.4-2.3L21 15.5V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
@@ -180,6 +181,7 @@
               <li><a href="demos.html#triage"><svg aria-hidden="true"><use href="#i-file"/></svg> Describe your symptoms <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
               <li><a href="demos.html#booking"><svg aria-hidden="true"><use href="#i-calendar"/></svg> Book an appointment <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
               <li><a href="demos.html#chatbot"><svg aria-hidden="true"><use href="#i-chat"/></svg> Question about the practice <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
+              <li><a href="demos.html#skin"><svg aria-hidden="true"><use href="#i-scan"/></svg> Check a skin spot <svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></a></li>
             </ul>
             <p class="assist-card__note">AI helps with organisation. Medical decisions are always made by our doctors.</p>
           </aside>
@@ -269,7 +271,7 @@
             <div><dt>Opening hours</dt><dd>Mon–Tue 8–18 · Wed 8–13 · Thu 8–19 · Fri 8–14</dd></div>
             <div><dt>Languages</dt><dd>English, German</dd></div>
             <div><dt>Services</dt><dd>Consultations, check-ups, vaccinations, chronic care, referrals</dd></div>
-            <div><dt>Digital services</dt><dd>AI booking, AI phone assistant, chat support, symptom pre-check</dd></div>
+            <div><dt>Digital services</dt><dd>AI booking, chat support, symptom pre-check, AI skin screening</dd></div>
           </dl>
           <p class="muted" style="margin:1.25rem 0 0;font-size:var(--fs-sm)">
             Note: NeverSick is a fictional practice created for a student project at HTW Berlin. It does not offer real medical services.
@@ -284,15 +286,15 @@
         <div class="section__head section__head--center">
           <span class="eyebrow">Your visit, step by step</span>
           <h2 id="journey-title">Where AI helps along the way</h2>
-          <p class="lead">From your first call to the follow-up, smart tools make every step smoother, and a person is always there when you need one.</p>
+          <p class="lead">From your first message to the follow-up, smart tools make every step smoother, and a person is always there when you need one.</p>
         </div>
 
         <ol class="journey">
           <li class="journey__step reveal">
-            <span class="journey__icon" aria-hidden="true"><svg><use href="#i-phone"/></svg></span>
+            <span class="journey__icon" aria-hidden="true"><svg><use href="#i-chat"/></svg></span>
             <h3>1. Get in touch</h3>
-            <p>Call or chat at any time. No waiting on hold.</p>
-            <span class="badge badge--ai">AI phone &amp; chat</span>
+            <p>Chat at any time. No waiting on hold.</p>
+            <span class="badge badge--ai">AI chat</span>
           </li>
           <li class="journey__step reveal">
             <span class="journey__icon" aria-hidden="true"><svg><use href="#i-clipboard"/></svg></span>
@@ -369,7 +371,7 @@
         <div class="cta-band reveal">
           <div>
             <h2>See the doctor's office of the future in action</h2>
-            <p>Try our interactive demos: booking assistant, support chat, symptom check and AI phone assistant. Everything runs in your browser, and no data is sent anywhere.</p>
+            <p>Try our interactive demos: booking assistant, support chat, symptom check and skin screening. They run in your browser or on a local computer, and no data is sent to us.</p>
           </div>
           <a class="btn btn--light" href="demos.html">Try the demos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
@@ -405,7 +407,7 @@
             <li><a href="demos.html#booking">Booking assistant</a></li>
             <li><a href="demos.html#chatbot">Support chat</a></li>
             <li><a href="demos.html#triage">Symptom check</a></li>
-            <li><a href="http://localhost:8000/" title="Runs only locally – see README">Skin screening</a></li>
+            <li><a href="demos.html#skin">Skin screening</a></li>
           </ul>
         </div>
         <div>

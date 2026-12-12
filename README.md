@@ -4,7 +4,7 @@ A website for **NeverSick**, a *fictional* general practice (family doctor / GP)
 It shows how AI can support a doctor's office in five areas:
 
 1. **AI-ready website (GEO)**: so AI assistants like ChatGPT, Gemini and Perplexity understand, quote and recommend the practice
-2. **AI phone assistant** (concept only; the demo was removed)
+2. **AI skin screening** (photo of a skin spot → how soon a doctor should look at it; replaced the earlier phone assistant)
 3. **AI calendar booking**
 4. **AI first-level support** (FAQ, prescriptions, sick notes, opening hours)
 5. **AI triage** before the patient sees a doctor
@@ -25,7 +25,7 @@ It shows how AI can support a doctor's office in five areas:
 ├── services.html     Services, each with a note on where AI helps
 ├── ai.html           "AI in our practice": the 5 areas (how it works / benefits / limits),
 │                     patient journey and Responsible AI principles
-├── demos.html        3 interactive demos (in tabs) + a link to Skin screening, which runs locally (see below)
+├── demos.html        4 interactive demos in tabs; the Skin screening tab opens the local app (see below)
 ├── faq.html          FAQ (accordion + FAQPage structured data)
 ├── contact.html      Address, phone, hours, map placeholder, emergency numbers
 ├── privacy.html      Privacy note for this demo site
@@ -41,7 +41,7 @@ It shows how AI can support a doctor's office in five areas:
 ├── js/
 │   ├── main.js       Shared: mobile menu, fade-in, accordion, today's opening hours
 │   ├── data.js       ALL demo content: doctors, appointment types, FAQ answers,
-│   │                 emergency words, triage questions, phone script
+│   │                 emergency words, triage questions
 │   ├── demos.js      Tabs on the demos page + a small chat helper
 │   ├── booking.js    Booking assistant demo
 │   ├── chatbot.js    Support chatbot demo
@@ -140,7 +140,7 @@ If the local server isn't running (e.g. on GitHub Pages), the page automatically
 
 ### Read aloud (text-to-speech)
 
-The support chat, the live AI chat and the phone demo read their answers aloud automatically ([js/speech.js](js/speech.js)). Every answer gets a 🔊 **Read again** button, and **Sound on / off** in the chat header mutes it (remembered in the browser). In the phone demo, Nova and the caller speak with two different voices.
+The support chat and the live AI chat read their answers aloud automatically ([js/speech.js](js/speech.js)). Every answer gets a 🔊 **Read again** button, and **Sound on / off** in the chat header mutes it (remembered in the browser).
 
 - It uses the browser's built-in speech (Web Speech API), so no extra AI model or server is needed, and it also works on GitHub Pages.
 - **Privacy:** only voices that run **offline on the computer** are used. Online voices (Chrome's "Google …", Edge's "… Online (Natural)") would send the text to a cloud service, so they're skipped on purpose.
@@ -157,17 +157,18 @@ The support chat, the live AI chat and the phone demo read their answers aloud a
 
 ## Skin screening demo (local only): DermaTriage AI
 
-The footer menu **Try the demos** has a fifth entry, **Skin screening**. It links to `http://localhost:8000/`,
-so it **only works when the skin screening server runs on your own computer**. On GitHub Pages the link leads nowhere.
+The demos page has a **Skin screening** tab (`demos.html#skin`). It explains the demo and has a button that opens
+`http://localhost:8000/`, so the button **only works when the skin screening server runs on your own computer**.
+On GitHub Pages it leads nowhere.
 
-The skin screening demo (DermaTriage AI) is a separate project and is **not part of this repository**.
+The skin screening app (DermaTriage AI) lives in the folder `hautkrebs-demo/`.
 It uses a Python server (FastAPI) and an image classification model
 ([`Anwarkh1/Skin_Cancer-Image_Classification`](https://huggingface.co/Anwarkh1/Skin_Cancer-Image_Classification))
 that runs on your computer.
 
 ### Download and install
 
-1. **Get the project folder** `hautkrebs-demo` from the team (it contains `main.py` and `static/index.html`) and save it on your computer.
+1. **Find the folder** `hautkrebs-demo` in this repository (it contains `main.py` and `static/index.html`).
 2. **Install Python 3.10 or newer** ([python.org](https://www.python.org/downloads/)). Check it with `python --version`.
 3. **Install the packages** in the `hautkrebs-demo` folder (once; PyTorch is large, about 1–2 GB):
    ```bash
@@ -178,7 +179,7 @@ that runs on your computer.
    uvicorn main:app --port 8000
    ```
    The first start downloads the model from Hugging Face (needs internet once), which takes a moment.
-5. Open <http://localhost:8000/> or click **Skin screening** in the footer of the NeverSick site.
+5. Open <http://localhost:8000/>, or open the **Skin screening** tab on the demos page and click **Open the skin screening**.
    Stop the server with `Ctrl + C`.
 
 > The optional video avatar in the demo needs your own LiveAvatar API key in `main.py`.

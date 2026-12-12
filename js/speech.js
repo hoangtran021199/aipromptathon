@@ -10,8 +10,7 @@
    "… Online (Natural)" send the text to a cloud service, so they are
    skipped on purpose.
 
-   Used by: chatbot (support chat), live-triage.js (MedGemma chat),
-   phone.js (the sample call is spoken with two voices).
+   Used by: chatbot (support chat), live-triage.js (MedGemma chat).
 
    API
      NS.speech.say(text, { variant, force })  → Promise (resolves when done)
@@ -41,7 +40,7 @@ NS.speech = (() => {
   /* Rough language guess, so German text gets a German voice */
   const detectLang = (t) => (/[äöüß]|\b(ich|und|nicht|habe|seit|bitte|sie|mein|meine|der|die|das)\b/i.test(t) ? 'de' : 'en');
 
-  /* variant 0 / 1 = first / second voice for that language (phone: agent / caller) */
+  /* variant 0 / 1 = first / second voice for that language (e.g. two speakers in a dialogue) */
   function pickVoice(lang, variant) {
     if (!voices.length) loadVoices();
     const same = voices.filter((v) => v.lang.toLowerCase().startsWith(lang));

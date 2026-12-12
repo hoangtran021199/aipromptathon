@@ -94,7 +94,7 @@ NS.reasons = [
   { id: 'sicknote', label: 'Sick note', hint: 'short consultation', minutes: 10, doctors: 'all', video: true,
     note: 'A sick note needs a short consultation with a doctor. It will be sent digitally to your health insurer.' },
   { id: 'prescription', label: 'Repeat prescription', hint: 'regular medication', redirect:
-    'Good news: you don\'t need an appointment for a repeat prescription. Just ask our support chat or phone assistant. A doctor checks the request and the e-prescription is usually ready the next working day.' }
+    'Good news: you don\'t need an appointment for a repeat prescription. Just ask our support chat. A doctor checks the request and the e-prescription is usually ready the next working day.' }
 ];
 
 /* ---------- FAQ knowledge base for the support chatbot -------------
@@ -124,7 +124,7 @@ NS.faq = [
 
   { q: 'How do I book an appointment?',
     keywords: ['book', 'appointment', 'slot', 'termin', 'schedule', 'see a doctor', 'reserve'],
-    answer: '<p>The easiest way is our <a href="#booking" data-open-tab="booking">booking assistant</a>. It takes less than a minute. You can also call us, and our AI phone assistant answers straight away.</p>',
+    answer: '<p>The easiest way is our <a href="#booking" data-open-tab="booking">booking assistant</a>. It takes less than a minute. You can also call us during opening hours.</p>',
     follow: ['Can I get an appointment today?', 'How do I cancel an appointment?'] },
 
   { q: 'Can I get an appointment today?',
@@ -227,34 +227,3 @@ NS.triage = {
       ] }
   ]
 };
-
-/* ---------- Phone assistant: sample call script -------------------
-   who: 'agent' (AI) or 'caller'
-   action: optional number (or list of numbers) of the background
-           step(s) in phoneActions that light up with this line
-   flag (in phoneActions): true = shown in amber (a safety check)    */
-NS.phoneActions = [
-  { title: 'Call answered instantly', text: 'No waiting on hold. The AI says it is an AI.' },
-  { title: 'Request understood', text: 'Intent: "new appointment", topic: sore throat + fever.' },
-  { title: 'Safety check (red flags)', text: 'Asks about breathing problems and other warning signs. None found.', flag: true },
-  { title: 'Urgency sorted', text: 'Result: see a doctor soon (within 24 h), not an emergency.' },
-  { title: 'Calendar checked', text: 'Finds a free 15-minute slot for an acute visit tomorrow morning.' },
-  { title: 'Appointment booked', text: 'Booked with Dr. Sofia Marquardt and noted for the doctor.' },
-  { title: 'Confirmation sent', text: 'SMS confirmation with the date, the address and what to do if it gets worse.' }
-];
-
-NS.phoneScript = [
-  { who: 'agent',  text: 'Hello, you\'re through to NeverSick family practice. I\'m Nova, the practice\'s AI assistant. How can I help you today?', action: 0 },
-  { who: 'caller', text: 'Hi, um, I\'d like to see a doctor. I\'ve had a really sore throat and a fever since Sunday.' },
-  { who: 'agent',  text: 'I\'m sorry to hear that. I\'ll help you find an appointment. First, a few quick safety questions: do you have any difficulty breathing or swallowing saliva, or any chest pain?', action: 1 },
-  { who: 'caller', text: 'No, nothing like that. It just hurts and I feel exhausted.' },
-  { who: 'agent',  text: 'Thank you. How high was your temperature, and is it getting worse?', action: 2 },
-  { who: 'caller', text: 'About 38.5. It\'s pretty much the same as yesterday.' },
-  { who: 'agent',  text: 'Okay. It sounds like you should be seen by a doctor soon, but it\'s not an emergency. I have a free slot tomorrow, Wednesday, at 8:45 with Dr. Sofia Marquardt. Would that suit you?', action: [3, 4] },
-  { who: 'caller', text: 'Tomorrow at 8:45 is perfect.' },
-  { who: 'agent',  text: 'Great, I\'ve booked it for you. Please bring your health insurance card. I\'ve noted your symptoms for the doctor, so you won\'t need to explain everything again.', action: 5 },
-  { who: 'caller', text: 'Oh, that\'s handy. Thanks!' },
-  { who: 'agent',  text: 'You\'re welcome. You\'ll get a text message with the details. If you get breathing problems or feel much worse tonight, call 116 117, or 112 in an emergency. Is there anything else I can help with?', action: 6 },
-  { who: 'caller', text: 'No, that\'s all. Bye!' },
-  { who: 'agent',  text: 'Get well soon. Goodbye!' }
-];

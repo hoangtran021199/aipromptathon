@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- SEO basics – site URL: https://hoangtran021199.github.io/aipromptathon/ (if it changes, see README) -->
-  <title>Try the demos – AI booking, chat & symptom check | NeverSick</title>
-  <meta name="description" content="Try simulated AI tools of a fictional family practice: booking assistant, first-level support chat and symptom check (triage), plus a local skin screening demo. Everything runs in your browser.">
+  <title>Try the demos – AI booking, chat, symptom check & skin screening | NeverSick</title>
+  <meta name="description" content="Try simulated AI tools of a fictional family practice: booking assistant, first-level support chat, symptom check (triage) and AI skin screening. Nothing is sent to the practice.">
   <link rel="canonical" href="https://hoangtran021199.github.io/aipromptathon/demos.html">
   <meta name="theme-color" content="#1F4D3A">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NeverSick">
   <meta property="og:title" content="Interactive AI demos – NeverSick, the doctor's office of the future">
-  <meta property="og:description" content="Try simulated AI tools of a fictional family practice: booking assistant, first-level support chat and symptom check (triage), plus a local skin screening demo. Everything runs in your browser.">
+  <meta property="og:description" content="Try simulated AI tools of a fictional family practice: booking assistant, first-level support chat, symptom check (triage) and AI skin screening. Nothing is sent to the practice.">
   <meta property="og:url" content="https://hoangtran021199.github.io/aipromptathon/demos.html">
   <meta property="og:image" content="https://hoangtran021199.github.io/aipromptathon/assets/og-image.png">
   <meta property="og:locale" content="en_GB">
@@ -60,7 +60,7 @@
         "about": {
           "@id": "https://hoangtran021199.github.io/aipromptathon/#practice"
         },
-        "description": "Simulated demos (no real AI, no data sent) of AI booking, first-level support and triage for a fictional general practice. Student project, HTW Berlin."
+        "description": "Simulated demos (no real AI, no data sent) of AI booking, first-level support, triage and skin screening for a fictional general practice. Student project, HTW Berlin."
       }
     ]
   }
@@ -80,6 +80,7 @@
     <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 7.1 7.1l1.4-2.3L21 15.5V19a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><circle cx="10.5" cy="10.5" r="2" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
@@ -144,7 +145,7 @@
         </nav>
         <span class="badge badge--demo">Interactive demos</span>
         <h1 id="page-title" style="margin-top:1rem">Try the doctor's office of the future</h1>
-        <p class="lead">Four AI tools you can try right now. They are <strong>simulations</strong>: they follow fixed rules and example data, run only in your browser, and send nothing anywhere.</p>
+        <p class="lead">Four AI tools you can try right now. Booking, support chat and symptom check are <strong>simulations</strong>: they follow fixed rules and example data, run only in your browser, and send nothing anywhere. The skin screening runs a real image model on a local computer.</p>
       </div>
     </section>
 
@@ -163,10 +164,9 @@
           <button class="tabs__tab" role="tab" id="tab-triage" aria-controls="triage" aria-selected="false" type="button" tabindex="-1">
             <svg aria-hidden="true"><use href="#i-clipboard"/></svg> Symptom check
           </button>
-          <!-- Last entry: not a tab, a link to the local skin screening demo (DermaTriage AI, see README) -->
-          <a class="tabs__link" href="http://localhost:8000/" target="_blank" rel="noopener" title="Runs only locally – see README">
-            <svg aria-hidden="true"><use href="#i-sparkle"/></svg> Skin screening
-          </a>
+          <button class="tabs__tab" role="tab" id="tab-skin" aria-controls="skin" aria-selected="false" type="button" tabindex="-1">
+            <svg aria-hidden="true"><use href="#i-scan"/></svg> Skin screening
+          </button>
         </div>
 
         <!-- ===================== 1. BOOKING ===================== -->
@@ -327,6 +327,36 @@
           </div>
         </section>
 
+        <!-- ===================== 4. SKIN SCREENING =====================
+             The analysis itself is a separate app (hautkrebs-demo, see README)
+             that runs on this computer at http://localhost:8000/. -->
+        <section class="tabs__panel" id="skin" role="tabpanel" aria-labelledby="tab-skin" tabindex="-1" hidden>
+          <div class="demo-banner"><svg aria-hidden="true"><use href="#i-info"/></svg><p><strong>Demo:</strong> a real image model that runs on a local computer. Not a diagnosis, not a medical device. Please don't use photos of real patients.</p></div>
+          <div class="demo">
+            <div class="skin-start">
+              <h2>Check a skin spot</h2>
+              <ol class="steps">
+                <li>Open the skin screening and upload a photo of the mole or skin spot.</li>
+                <li>Say whether it hurts, itches or bleeds.</li>
+                <li>You get an estimate of how soon a doctor should look at it, and a doctor makes the decision.</li>
+              </ol>
+              <p><a class="btn btn--ai" href="http://localhost:8000/" target="_blank" rel="noopener">Open the skin screening <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+              <p class="muted" style="font-size:var(--fs-sm)">Opens in a new tab. It works only while the skin screening server runs on this computer (see the README). On the public website the button leads nowhere.</p>
+              <p class="disclaimer"><svg aria-hidden="true"><use href="#i-info"/></svg><span><strong>Changes in a mole that grow, bleed or look different from the others should always be seen by a doctor.</strong> In an emergency, call 112.</span></p>
+            </div>
+            <aside class="demo__side">
+              <h2>What you're seeing</h2>
+              <p>An image model (a Vision Transformer trained on dermatology photos) compares your photo with known types of skin changes.</p>
+              <ul class="check-list">
+                <li>The photo is analysed on the computer itself</li>
+                <li>Suspicious or unclear results always lead to a doctor</li>
+                <li>The optional video avatar uses an outside service and starts only when you click it</li>
+              </ul>
+              <p><a href="ai.html#skin">How AI skin screening works →</a></p>
+            </aside>
+          </div>
+        </section>
+
       </div>
     </section>
   </main>
@@ -358,7 +388,7 @@
             <li><a href="demos.html#booking">Booking assistant</a></li>
             <li><a href="demos.html#chatbot">Support chat</a></li>
             <li><a href="demos.html#triage">Symptom check</a></li>
-            <li><a href="http://localhost:8000/" title="Runs only locally – see README">Skin screening</a></li>
+            <li><a href="demos.html#skin">Skin screening</a></li>
           </ul>
         </div>
         <div>
